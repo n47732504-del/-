@@ -3,22 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://images.unsplash.com https://api.dicebear.com https://*.supabase.co; connect-src 'self' https://*.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;">
-    <title>منصة المبرمجين - CodeCraft 3D</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://images.unsplash.com https://api.dicebear.com https://*.supabase.co; connect-src 'self' https://*.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;">
+    <title>تعرّف على فريق CodeCraft - CodeCraft 3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #131c2e;
-            --primary: #00f2fe;
-            --secondary: #4facfe;
-            --accent: #10b981;
-            --danger: #ef4444;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-glow: rgba(0, 242, 254, 0.4);
+            --bg-color: #09090b;
+            --bg-overlay: rgba(0, 0, 0, 0.25);
+            --card-bg: rgba(18, 18, 21, 0.78);
+            --surface-2: rgba(28, 28, 32, 0.85);
+            --primary: #ffffff;
+            --secondary: #e4e4e7;
+            --accent: #d4d4d8;
+            --danger: #dc2626;
+            --btn-color: #ffffff;
+            --btn-text: #09090b;
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+            --border-subtle: rgba(255, 255, 255, 0.14);
+            --border-glow: rgba(255, 255, 255, 0.35);
+            --bar-bg: rgba(9, 9, 11, 0.78);
             --custom-bg-image: none;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --bg-overlay: rgba(255, 255, 255, 0.22);
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --surface-2: rgba(244, 244, 245, 0.88);
+            --primary: #09090b;
+            --secondary: #27272a;
+            --accent: #18181b;
+            --danger: #dc2626;
+            --btn-color: #09090b;
+            --btn-text: #ffffff;
+            --text-main: #09090b;
+            --text-muted: #52525b;
+            --border-subtle: rgba(0, 0, 0, 0.12);
+            --border-glow: rgba(0, 0, 0, 0.32);
+            --bar-bg: rgba(255, 255, 255, 0.82);
         }
 
         * {
@@ -28,934 +52,1303 @@
             font-family: 'Cairo', sans-serif;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             background-color: var(--bg-color);
-            background-image: var(--custom-bg-image), 
-                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+            background-image: var(--custom-bg-image);
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
-            overflow-x: hidden;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
-        }
-
-        /* شريط تقدم القراءة العلوي */
-        .reading-progress-bar-wrap {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.06);
-            z-index: 12000;
-            display: none;
-        }
-        .reading-progress-bar {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            transition: width 0.12s linear;
-        }
-
-        /* وضع القراءة المريح (Focus Mode) */
-        body.focus-reading-mode .ide-bar,
-        body.focus-reading-mode .site-footer,
-        body.focus-reading-mode .subpages-tabs,
-        body.focus-reading-mode .articles-search-row {
-            display: none !important;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         .ide-bar {
-            background: #080c14;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 12px 24px;
+            background: var(--bar-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 10px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 950;
         }
 
-        .ide-dots { display: flex; gap: 8px; }
-        .dot { width: 12px; height: 12px; border-radius: 50%; }
-        .dot-red { background: #ef4444; }
-        .dot-yellow { background: #f59e0b; }
-        .dot-green { background: #10b981; }
-
-        .ide-title {
+        .brand-mark {
             font-family: 'Fira Code', monospace;
-            font-size: 0.9rem;
-            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .top-nav-actions {
+        .top-nav-group {
             display: flex;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 8px;
+            position: relative;
         }
 
-        .articles-nav-btn {
-            background: rgba(0, 242, 254, 0.08);
-            border: 1px solid rgba(0, 242, 254, 0.35);
-            color: var(--primary);
+        .nav-pill-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
             padding: 6px 14px;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 0.85rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: 0.3s;
+            transition: 0.2s ease;
+        }
+        .nav-pill-btn:hover,
+        .nav-pill-btn.active {
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border-color: var(--btn-color);
         }
 
-        .articles-nav-btn:hover,
-        .articles-nav-btn.active {
-            background: var(--primary);
-            color: #0b0f19;
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        .settings-gear-wrap {
+            display: none;
+            position: relative;
+        }
+        .settings-gear-wrap.authorized {
+            display: inline-flex;
         }
 
-        .admin-login-trigger {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        .settings-gear-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
             color: var(--text-muted);
-            padding: 6px 14px;
-            border-radius: 6px;
             cursor: pointer;
-            font-size: 0.85rem;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: 0.3s;
+            justify-content: center;
+            font-size: 0.92rem;
+            transition: 0.2s ease;
+        }
+        .settings-gear-btn:hover,
+        .settings-gear-btn.open {
+            color: var(--primary);
+            border-color: var(--primary);
         }
 
-        .admin-login-trigger:hover { border-color: var(--primary); color: var(--primary); }
-        .admin-login-trigger.logged-in {
-            background: rgba(16, 185, 129, 0.15);
-            border-color: var(--accent);
-            color: var(--accent);
+        .gear-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 245px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glow);
+            border-radius: 14px;
+            padding: 8px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            z-index: 2000;
+            text-align: right;
+            animation: fadeIn 0.18s ease;
+        }
+        .gear-dropdown-menu.open {
+            display: block;
+        }
+
+        .gear-menu-section-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: 6px 10px 4px;
+            letter-spacing: 0.2px;
+        }
+
+        .gear-menu-item {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 9px;
+            padding: 9px 11px;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.18s ease;
+            text-align: right;
+        }
+        .gear-menu-item:hover {
+            background: var(--surface-2);
+            color: var(--primary);
+        }
+        .gear-menu-item .item-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .gear-menu-item i.menu-ico {
+            width: 16px;
+            text-align: center;
+            color: var(--primary);
+        }
+        .gear-menu-item.danger-item,
+        .gear-menu-item.danger-item i.menu-ico {
+            color: var(--danger);
+        }
+        .gear-menu-item.danger-item:hover {
+            background: rgba(220, 38, 38, 0.12);
+        }
+
+        .gear-divider {
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 6px 4px;
+        }
+
+        .admin-only-menu-item {
+            display: none;
+        }
+        .admin-only-menu-item.authorized {
+            display: flex;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 36px 20px;
             flex: 1;
             width: 100%;
         }
 
-        .hero { text-align: center; margin-bottom: 20px; }
-
-        .code-tag {
-            font-family: 'Fira Code', monospace;
-            color: var(--primary);
-            font-size: 1rem;
-            background: rgba(0, 242, 254, 0.1);
-            padding: 6px 16px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 15px;
-            border: 1px solid rgba(0, 242, 254, 0.2);
+        .hero {
+            text-align: center;
+            margin-bottom: 16px;
         }
 
         .hero h1 {
-            font-size: 2.8rem;
+            font-size: 2.35rem;
             font-weight: 900;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--text-main), var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
         }
 
         .hero p {
             color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 700px;
-            margin: 0 auto 25px;
-            line-height: 1.6;
+            font-size: 0.94rem;
+            max-width: 620px;
+            margin: 0 auto 20px;
+            line-height: 1.7;
         }
 
         .controls-toolbar {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 10px;
+            margin-bottom: 18px;
             flex-wrap: wrap;
         }
 
-        .search-container { width: 100%; max-width: 450px; position: relative; }
+        .search-container {
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
 
         .search-input {
             width: 100%;
-            background: rgba(19, 28, 46, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 12px 20px 12px 45px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 9px 16px 9px 38px;
             color: var(--text-main);
-            font-size: 1rem;
+            font-size: 0.88rem;
             outline: none;
-            transition: 0.3s;
+            transition: 0.2s;
             text-align: right;
         }
-
-        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(0, 242, 254, 0.15); }
-        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-input::placeholder {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
 
         .admin-add-btn {
             display: none;
-            background: linear-gradient(135deg, var(--accent), #059669);
-            color: #fff;
+            background: var(--btn-color);
+            color: var(--btn-text);
             border: none;
-            padding: 12px 22px;
-            border-radius: 12px;
+            padding: 9px 18px;
+            border-radius: 10px;
             cursor: pointer;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.86rem;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
-            transition: 0.3s;
+            gap: 7px;
+            transition: 0.2s;
         }
-
         .admin-add-btn.authorized { display: inline-flex; }
-        .admin-add-btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(16, 185, 129, 0.6); }
+        .admin-add-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
         .scene-3d {
             width: 100%;
-            height: 400px;
+            height: 350px;
             position: relative;
-            perspective: 1400px;
+            perspective: 1350px;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-top: 20px;
+            margin-top: 8px;
             overflow: visible;
             cursor: grab;
             user-select: none;
         }
         .scene-3d:active { cursor: grabbing; }
 
-        .carousel-3d { width: 210px; height: 260px; position: absolute; transform-style: preserve-3d; }
+        .carousel-3d {
+            width: 176px;
+            height: 224px;
+            position: absolute;
+            transform-style: preserve-3d;
+        }
 
         .team-card {
             position: absolute;
             top: 0; left: 0;
-            width: 210px; height: 260px;
-            background: rgba(19, 28, 46, 0.95);
+            width: 176px;
+            height: 224px;
+            background: rgba(113, 113, 122, 0.86);
             backdrop-filter: blur(8px);
-            border: 2px solid rgba(0, 242, 254, 0.25);
-            border-radius: 20px;
-            padding: 22px 12px;
+            border: 1.5px solid rgba(212, 212, 216, 0.65);
+            border-radius: 16px;
+            padding: 18px 12px;
             text-align: center;
             cursor: pointer;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
             backface-visibility: visible;
         }
-        .team-card:hover { border-color: var(--primary); box-shadow: 0 0 35px var(--border-glow); }
+        [data-theme="dark"] .team-card {
+            background: rgba(82, 82, 91, 0.88);
+            border-color: rgba(161, 161, 170, 0.55);
+        }
+        [data-theme="light"] .team-card {
+            background: rgba(161, 161, 170, 0.88);
+            border-color: rgba(113, 113, 122, 0.65);
+        }
+        .team-card h3 {
+            color: #ffffff !important;
+        }
+        .team-card span {
+            color: #f4f4f5 !important;
+        }
+        .team-card:hover {
+            border-color: var(--primary);
+        }
 
         .avatar-container {
-            width: 100px; height: 100px;
-            margin: 0 auto 12px;
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 14px;
             border-radius: 50%;
-            padding: 3px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+            padding: 2px;
+            background: var(--primary);
             pointer-events: none;
         }
         .avatar-container img {
-            width: 100%; height: 100%;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            background: #1a233a;
+            background: var(--bg-color);
             display: block;
             pointer-events: none;
         }
 
-        .team-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; color: var(--text-main); pointer-events: none; }
-        .team-card span { font-size: 0.8rem; color: var(--primary); font-family: 'Fira Code', monospace; pointer-events: none; }
-
-        .floor-glow {
-            position: absolute; bottom: 10px;
-            width: 380px; height: 380px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%);
-            transform: rotateX(80deg);
+        .team-card h3 {
+            font-size: 0.96rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--text-main);
+            pointer-events: none;
+        }
+        .team-card span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
             pointer-events: none;
         }
 
-        .profile-view, .articles-page-view, .subpage-photos-view {
+        .floor-glow {
+            display: none;
+        }
+
+        .profile-view, .articles-page-view {
             display: none;
             background: var(--card-bg);
-            border: 1px solid var(--primary);
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            animation: fadeIn 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.28s ease;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .top-actions-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 15px; margin-bottom: 30px;
-        }
-
-        .back-btn {
-            background: transparent;
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 8px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            display: inline-flex; align-items: center; gap: 8px;
-            transition: 0.3s;
-        }
-        .back-btn:hover { background: var(--primary); color: var(--bg-color); }
-
-        .utility-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: var(--text-main);
-            padding: 8px 14px;
-            border-radius: 9px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.85rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: 0.25s;
-        }
-        .utility-btn:hover,
-        .utility-btn.active {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: rgba(0, 242, 254, 0.12);
-        }
-
-        .photos-page-btn {
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: var(--accent);
-            padding: 7px 14px;
-            border-radius: 9px;
-            cursor: pointer;
-            font-weight: 800;
-            font-size: 0.85rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: 0.25s;
-        }
-        .photos-page-btn:hover {
-            background: var(--accent);
-            color: #0b0f19;
-            transform: translateY(-2px);
-        }
-
-        .admin-action-group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-
-        .admin-control-btn {
-            display: none;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #0b0f19;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 800;
-            font-size: 0.9rem;
-            align-items: center; gap: 8px;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
-            transition: 0.2s;
-        }
-        .admin-delete-btn { background: linear-gradient(135deg, var(--danger), #dc2626) !important; color: #fff !important; }
-        .admin-control-btn.authorized { display: inline-flex; }
-        .admin-control-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.1); }
-
-        /* صفحة الصور الخاصة بكل صفحة من الصفحات الخمس */
-        .photos-blank-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding-bottom: 18px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .photos-blank-header h2 {
-            font-size: 1.65rem;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .admin-photo-uploader-box {
-            display: none;
-            background: rgba(8, 12, 20, 0.65);
-            border: 1px dashed rgba(0, 242, 254, 0.45);
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 24px;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .admin-photo-uploader-box.authorized {
-            display: flex;
-        }
-
-        .photos-gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 18px;
-            min-height: 240px;
-        }
-
-        .photo-card-item {
-            background: rgba(8, 12, 20, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            overflow: hidden;
-            position: relative;
-            transition: 0.25s;
-        }
-
-        .photo-card-item:hover {
-            border-color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        .photo-card-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            display: block;
-            cursor: pointer;
-            background: #080c14;
-        }
-
-        .photo-delete-btn {
-            display: none;
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(239, 68, 68, 0.92);
-            color: #fff;
-            border: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-        }
-
-        .photo-delete-btn.authorized {
-            display: inline-flex;
-        }
-
-        .empty-photos-state {
-            grid-column: 1 / -1;
-            min-height: 240px;
-            border: 1px dashed rgba(255, 255, 255, 0.14);
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            gap: 10px;
-            padding: 30px;
-            text-align: center;
-        }
-
-        /* تنسيقات صفحة المقالات والصفحات الـ 5 */
-        .articles-header-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 20px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .articles-header-box h2 {
-            font-size: 1.8rem;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .articles-search-row {
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .article-search-results {
-            display: none;
-            background: rgba(8, 12, 20, 0.78);
-            border: 1px solid rgba(0, 242, 254, 0.22);
+        .blank-articles-canvas {
+            min-height: 520px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
             border-radius: 14px;
-            padding: 16px;
+            padding: 22px;
         }
 
-        .article-search-results.visible {
-            display: block;
-        }
-
-        .search-result-item {
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: rgba(19, 28, 46, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            margin-bottom: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .search-result-item:last-child { margin-bottom: 0; }
-        .search-result-item:hover {
-            border-color: var(--primary);
-            transform: translateX(-3px);
-        }
-
-        .subpages-tabs {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(140px, 1fr));
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        @media (max-width: 900px) {
-            .subpages-tabs { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 500px) {
-            .subpages-tabs { grid-template-columns: 1fr; }
-        }
-
-        .subpage-tab-btn {
-            background: rgba(8, 12, 20, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-muted);
-            padding: 14px 16px;
-            border-radius: 14px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: 0.25s;
-            text-align: center;
-        }
-
-        .subpage-tab-btn:hover {
-            border-color: var(--primary);
+        .blank-article-reader {
             color: var(--text-main);
-            transform: translateY(-2px);
-        }
-
-        .subpage-tab-btn.active {
-            background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(79, 172, 254, 0.14));
-            border-color: var(--primary);
-            color: var(--primary);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.18);
-        }
-
-        .subpage-panel {
-            background: rgba(8, 12, 20, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 28px;
-        }
-
-        .subpage-top-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .meta-badges-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .word-counter-badge {
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: var(--accent);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            font-family: 'Fira Code', monospace;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .read-time-badge {
-            background: rgba(0, 242, 254, 0.1);
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            color: var(--primary);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .article-toolbar-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .toc-box {
-            background: rgba(19, 28, 46, 0.65);
-            border: 1px solid rgba(0, 242, 254, 0.2);
-            border-radius: 14px;
-            padding: 16px 20px;
-            margin-bottom: 20px;
-        }
-
-        .toc-title {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .toc-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .toc-chip {
-            background: rgba(8, 12, 20, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .toc-chip:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .long-article-reader {
-            background: rgba(19, 28, 46, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 14px;
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-
-        .long-article-reader h3 {
-            font-size: 1.4rem;
-            color: var(--text-main);
-            margin-bottom: 8px;
-        }
-
-        .last-updated-label {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .long-article-body {
-            color: var(--text-main);
-            font-size: 1.02rem;
+            font-size: 1rem;
             line-height: 1.9;
             white-space: pre-wrap;
             word-break: break-word;
-            max-height: 560px;
-            overflow-y: auto;
-            padding-left: 8px;
         }
 
-        .article-paragraph-anchor {
-            scroll-margin-top: 20px;
-        }
-
-        .long-editor-box {
+        .blank-article-editor {
             display: none;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.14);
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--border-subtle);
         }
-
-        .long-editor-box.authorized {
+        .blank-article-editor.authorized {
             display: block;
         }
 
-        .long-textarea {
+        .blank-article-textarea {
             width: 100%;
-            min-height: 420px;
-            background: rgba(11, 15, 25, 0.9);
-            border: 1px solid rgba(0, 242, 254, 0.25);
+            min-height: 460px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
             color: var(--text-main);
-            font-size: 1rem;
+            font-size: 0.98rem;
             line-height: 1.85;
-            padding: 18px;
+            padding: 16px;
             resize: vertical;
             outline: none;
             text-align: right;
         }
-
-        .long-textarea:focus {
+        .blank-article-textarea:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.12);
         }
 
+        .word-counter-badge {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .save-topic-btn {
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border: none;
+            padding: 9px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .top-actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.84rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+        .back-btn:hover { background: var(--btn-color); color: var(--btn-text); border-color: var(--btn-color); }
+
+        .admin-action-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+        .admin-control-btn {
+            display: none;
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.82rem;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .admin-delete-btn { background: var(--danger) !important; color: #fff !important; }
+        .admin-control-btn.authorized { display: inline-flex; }
+        .admin-control-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
         .profile-header {
-            display: flex; align-items: center; gap: 30px;
-            flex-wrap: wrap; margin-bottom: 40px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 22px;
         }
 
         .profile-avatar {
-            width: 140px; height: 140px;
+            width: 118px;
+            height: 118px;
             border-radius: 50%;
             border: 3px solid var(--primary);
             object-fit: cover;
-            box-shadow: 0 0 25px var(--border-glow);
         }
 
-        .profile-info h2 { font-size: 2.2rem; margin-bottom: 8px; }
-        .profile-info p.role { color: var(--primary); font-family: 'Fira Code', monospace; font-size: 1.1rem; margin-bottom: 15px; }
+        .profile-info h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 4px; }
+        .profile-info p.role {
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
 
-        .social-links { display: flex; gap: 12px; }
+        .social-links { display: flex; gap: 8px; flex-wrap: wrap; }
         .social-btn {
-            width: 40px; height: 40px; border-radius: 10px;
-            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-            color: var(--text-main); display: flex; align-items: center; justify-content: center;
-            text-decoration: none; transition: 0.3s;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.2s;
         }
-        .social-btn:hover { background: var(--primary); color: var(--bg-color); border-color: var(--primary); transform: translateY(-3px); }
+        .social-btn:hover {
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border-color: var(--btn-color);
+        }
 
-        .profile-content-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
-        @media (max-width: 768px) { .profile-content-grid { grid-template-columns: 1fr; } }
+        .profile-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 22px;
+        }
 
         .skills-box, .articles-box {
-            background: rgba(8, 12, 20, 0.5);
-            border-radius: 16px; padding: 25px;
-            border: 1px solid rgba(255,255,255,0.05);
+            background: var(--surface-2);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border-subtle);
         }
 
-        .section-title { font-size: 1.2rem; margin-bottom: 20px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
-        .skill-item { margin-bottom: 15px; }
-        .skill-info { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
-        .skill-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
-        .skill-progress { height: 100%; border-radius: 4px; }
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-item { margin-bottom: 13px; }
+        .skill-info { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+        .skill-bar { height: 7px; background: var(--border-subtle); border-radius: 999px; overflow: hidden; }
+        .skill-progress { height: 100%; border-radius: 999px; background: var(--primary) !important; }
 
-        .article-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px; margin-bottom: 15px; }
-        .article-card h4 { margin-bottom: 8px; font-size: 1.1rem; }
-        .article-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; }
+        .article-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+        }
+        .article-card h4 { margin-bottom: 6px; font-size: 1.02rem; font-weight: 700; color: var(--primary); }
+        .article-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; white-space: pre-wrap; }
 
         .profile-color-picker-box {
-            margin-top: 15px;
-            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            display: none;
         }
-        .color-preset-btn { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; transition: 0.2s; }
-        .color-preset-btn:hover { transform: scale(1.15); }
 
         .site-footer {
-            background: #080c14; border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 20px; text-align: center; margin-top: auto;
-            display: flex; flex-direction: column; align-items: center; gap: 15px;
+            background: var(--bar-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-subtle);
+            padding: 14px 20px;
+            text-align: center;
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
         }
-        .footer-row { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .site-footer p { color: var(--text-muted); font-size: 0.9rem; }
+        .footer-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .site-footer p { color: var(--text-muted); font-size: 0.82rem; }
 
-        .support-btn {
-            background: rgba(37, 211, 102, 0.15); border: 1px solid #25d366; color: #25d366;
-            padding: 8px 18px; border-radius: 10px; cursor: pointer; font-weight: 700;
-            font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; text-decoration: none;
+        .support-btn, .guest-login-return-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            text-decoration: none;
         }
-        .support-btn:hover { background: #25d366; color: #fff; box-shadow: 0 0 20px rgba(37, 211, 102, 0.4); transform: translateY(-2px); }
+        .support-btn:hover, .guest-login-return-btn:hover {
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border-color: var(--btn-color);
+        }
+        .guest-login-return-btn {
+            display: none;
+        }
+        .guest-login-return-btn.visible {
+            display: inline-flex;
+        }
 
-        .custom-buttons-container { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .custom-buttons-container { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
         .custom-dynamic-btn {
-            background: rgba(0, 242, 254, 0.12); border: 1px solid var(--primary); color: var(--primary);
-            padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.9rem;
-            display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; text-decoration: none; position: relative;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            text-decoration: none;
+            position: relative;
         }
-        .custom-dynamic-btn:hover { background: var(--primary); color: #0b0f19; transform: translateY(-2px); }
+        .custom-dynamic-btn:hover { background: var(--btn-color); color: var(--btn-text); }
 
         .delete-custom-btn {
-            position: absolute; top: -8px; left: -8px; background: var(--danger); color: #fff;
-            width: 20px; height: 20px; border-radius: 50%; font-size: 0.7rem; display: none;
-            align-items: center; justify-content: center; cursor: pointer; border: none;
+            position: absolute;
+            top: -7px;
+            left: -7px;
+            background: var(--danger);
+            color: #fff;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 0.65rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
         }
         .admin-mode-active .delete-custom-btn { display: flex; }
 
-        .admin-edit-support-btn, .admin-add-custom-btn, .admin-reset-btn, .admin-theme-btn, .admin-password-btn {
-            display: none; background: rgba(0, 242, 254, 0.15); border: 1px solid var(--primary); color: var(--primary);
-            padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.85rem;
-            align-items: center; gap: 6px; transition: 0.3s;
-        }
-        .admin-add-custom-btn { background: rgba(16, 185, 129, 0.15); border-color: var(--accent); color: var(--accent); }
-        .admin-reset-btn { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: var(--danger); }
-        .admin-theme-btn { background: rgba(245, 158, 11, 0.15); border-color: #f59e0b; color: #f59e0b; }
-        .admin-password-btn { background: rgba(139, 92, 246, 0.15); border-color: #8b5cf6; color: #8b5cf6; }
-
-        .admin-edit-support-btn.authorized, .admin-add-custom-btn.authorized, .admin-reset-btn.authorized, .admin-theme-btn.authorized, .admin-password-btn.authorized { display: inline-flex; }
-        .admin-edit-support-btn:hover { background: var(--primary); color: #0b0f19; }
-        .admin-add-custom-btn:hover { background: var(--accent); color: #fff; }
-        .admin-reset-btn:hover { background: var(--danger); color: #fff; }
-        .admin-theme-btn:hover { background: #f59e0b; color: #fff; }
-        .admin-password-btn:hover { background: #8b5cf6; color: #fff; }
-
         .modal-overlay {
-            display: none; position: fixed; inset: 0; background: rgba(8, 12, 20, 0.85);
-            backdrop-filter: blur(8px); z-index: 10000; justify-content: center; align-items: center; padding: 20px;
-            animation: fadeIn 0.25s ease;
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+            animation: fadeIn 0.2s ease;
         }
         .modal-box {
-            background: var(--card-bg); border: 1px solid var(--primary); border-radius: 20px;
-            padding: 30px; width: 100%; max-width: 450px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-            text-align: center; max-height: 90vh; overflow-y: auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
         }
         .modal-icon {
-            width: 60px; height: 60px; border-radius: 50%; background: rgba(0, 242, 254, 0.1);
-            color: var(--primary); display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; margin: 0 auto 15px; border: 1px solid var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--surface-2);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin: 0 auto 12px;
+            border: 1px solid var(--border-subtle);
         }
-        .modal-box h3 { font-size: 1.4rem; margin-bottom: 8px; }
-        .modal-box p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+        .modal-box h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+        .modal-box p { color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px; line-height: 1.6; }
 
         .modal-input {
-            width: 100%; background: rgba(8, 12, 20, 0.8); border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 10px; padding: 12px 15px; color: #fff; font-size: 1.05rem; outline: none; margin-bottom: 12px; text-align: right;
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            padding: 10px 12px;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            outline: none;
+            margin-bottom: 9px;
+            text-align: right;
         }
         .modal-input:focus { border-color: var(--primary); }
-        .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
-        .modal-btn { flex: 1; padding: 10px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
-        .modal-btn-confirm { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #0b0f19; }
+        .modal-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        .modal-btn { flex: 1; min-width: 90px; padding: 9px; border-radius: 9px; border: none; font-weight: 700; cursor: pointer; font-size: 0.86rem; transition: 0.2s; }
+        .modal-btn-confirm { background: var(--btn-color); color: var(--btn-text); }
         .modal-btn-danger { background: var(--danger); color: #fff; }
-        .modal-btn-cancel { background: rgba(255, 255, 255, 0.08); color: var(--text-main); }
+        .modal-btn-cancel { background: var(--surface-2); color: var(--text-main); border: 1px solid var(--border-subtle); }
+
+        .btn-palette-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 14px; }
+        .btn-color-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-glow); cursor: pointer; transition: 0.2s; }
+        .btn-color-swatch:hover { transform: scale(1.1); }
 
         .support-card {
-            background: rgba(8, 12, 20, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px; padding: 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; text-align: right;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: right;
         }
-        .support-avatar { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #25d366; object-fit: cover; }
-        .support-info h4 { font-size: 1.1rem; margin-bottom: 4px; }
-        .support-info p { color: #25d366; font-size: 0.85rem; margin: 0; font-family: 'Fira Code', monospace; }
+        .support-avatar { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--primary); object-fit: cover; }
+        .support-info h4 { font-size: 1rem; margin-bottom: 2px; }
+        .support-info p { color: var(--text-muted); font-size: 0.8rem; margin: 0; font-family: 'Fira Code', monospace; }
 
         .whatsapp-direct-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
-            background: #25d366; color: #fff; padding: 12px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 1rem; transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--btn-color);
+            color: var(--btn-text);
+            padding: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            transition: 0.2s;
         }
-        .whatsapp-direct-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+        .whatsapp-direct-btn:hover { filter: brightness(1.06); }
 
         .toast-notification {
-            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(100px);
-            background: #080c14; border: 1px solid var(--accent); color: var(--text-main); padding: 12px 24px;
-            border-radius: 12px; font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 11000; opacity: 0; transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: var(--card-bg);
+            border: 1px solid var(--primary);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            z-index: 11000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            max-width: calc(100vw - 24px);
+            text-align: center;
         }
         .toast-notification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
         .topic-editor-view {
-            display: none; position: fixed; inset: 0; background-color: var(--bg-color); z-index: 9999; padding: 30px 20px; overflow-y: auto; animation: fadeIn 0.3s ease;
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-color);
+            z-index: 9999;
+            padding: 24px 16px;
+            overflow-y: auto;
+            animation: fadeIn 0.25s ease;
         }
-        .editor-container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-        .editor-top-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        .save-topic-btn { background: var(--accent); color: #0b0f19; border: none; padding: 10px 24px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; }
-        .form-group { display: flex; flex-direction: column; gap: 8px; text-align: right; }
-        .form-group label { color: var(--primary); font-weight: 600; }
-        .topic-title-input { width: 100%; background: rgba(19, 28, 46, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: #ffffff; font-size: 1.2rem; font-weight: 700; padding: 12px 15px; outline: none; text-align: right; }
-        .topic-textarea { width: 100%; height: 150px; background: rgba(19, 28, 46, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: var(--text-main); font-size: 1.05rem; line-height: 1.6; padding: 15px; resize: vertical; outline: none; text-align: right; }
+        .editor-container { max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .editor-top-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); gap: 10px; flex-wrap: wrap; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; text-align: right; }
+        .form-group label { color: var(--primary); font-weight: 700; font-size: 0.86rem; }
+        .topic-title-input { width: 100%; background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 9px; color: var(--text-main); font-size: 1.02rem; font-weight: 700; padding: 10px 12px; outline: none; text-align: right; }
+        .topic-textarea { width: 100%; height: 140px; background: var(--surface-2); border: 1px solid var(--border-subtle); border-radius: 9px; color: var(--text-main); font-size: 0.96rem; line-height: 1.65; padding: 12px; resize: vertical; outline: none; text-align: right; }
+
+        .onboarding-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 12000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--bg-overlay);
+            backdrop-filter: blur(14px);
+            overflow-y: auto;
+        }
+        .onboarding-overlay.hidden {
+            display: none !important;
+        }
+        .onboarding-card {
+            width: 100%;
+            max-width: 560px;
+            background: rgba(15, 15, 20, 0.88);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 26px;
+            padding: 32px 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            position: relative;
+            animation: cardPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .onboarding-card .ministry-badge,
+        .onboarding-card .onboarding-title,
+        .onboarding-card .onboarding-subtitle,
+        .onboarding-card .welcome-project-heading,
+        .onboarding-card .welcome-message-text,
+        .onboarding-card .onboarding-label,
+        .onboarding-card .onboarding-input,
+        .onboarding-card .btn-secondary-modern,
+        .onboarding-card .btn-guest-modern {
+            color: #ffffff !important;
+        }
+        .onboarding-card .onboarding-input::placeholder {
+            color: rgba(255, 255, 255, 0.65) !important;
+        }
+        .onboarding-card .ministry-badge,
+        .onboarding-card .welcome-display-box,
+        .onboarding-card .onboarding-input,
+        .onboarding-card .btn-secondary-modern,
+        .onboarding-card .btn-guest-modern {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        .onboarding-card .step-pill {
+            background: rgba(255, 255, 255, 0.22);
+        }
+        .onboarding-card .step-pill.active,
+        .onboarding-card .step-pill.done {
+            background: #ffffff;
+        }
+        @keyframes cardPopIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .onboarding-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .step-pill {
+            flex: 1;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--border-subtle);
+            overflow: hidden;
+            position: relative;
+        }
+        .step-pill.active,
+        .step-pill.done {
+            background: var(--primary);
+        }
+        .ministry-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--primary);
+            font-size: 0.84rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .onboarding-title {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+        .onboarding-subtitle {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+        .welcome-display-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .welcome-project-heading {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .welcome-message-text {
+            color: var(--text-main);
+            font-size: 0.98rem;
+            line-height: 1.85;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .onboarding-input-group {
+            text-align: right;
+            margin-bottom: 14px;
+        }
+        .onboarding-label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .onboarding-input {
+            width: 100%;
+            background: var(--surface-2);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: var(--text-main);
+            font-size: 0.96rem;
+            outline: none;
+            transition: 0.2s ease;
+        }
+        .onboarding-input:focus {
+            border-color: var(--primary);
+        }
+        .auth-status-banner {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin: 12px 0 16px;
+            font-weight: 800;
+            font-size: 0.94rem;
+        }
+        .auth-status-banner.success {
+            display: flex;
+            background: var(--surface-2);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        .auth-status-banner.error {
+            display: flex;
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+        .check-circle-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--btn-text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .onboarding-actions-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+        .btn-primary-modern {
+            flex: 1;
+            min-width: 140px;
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s ease;
+        }
+        .btn-primary-modern:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+        .btn-secondary-modern {
+            background: var(--surface-2);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s ease;
+        }
+        .btn-secondary-modern:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-guest-modern {
+            width: 100%;
+            margin-top: 10px;
+            background: var(--surface-2);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 11px 16px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s ease;
+        }
+        .btn-guest-modern:hover {
+            background: var(--btn-color);
+            color: var(--btn-text);
+        }
+        .session-mode-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            background: var(--surface-2);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+        .session-mode-chip.admin {
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border-color: var(--btn-color);
+        }
+
+        @media (max-width: 1024px) {
+            .container { padding: 26px 16px; }
+            .hero h1 { font-size: 2rem; }
+            .profile-content-grid { grid-template-columns: 1fr; gap: 18px; }
+            .profile-view, .articles-page-view { padding: 20px 16px; }
+        }
+
+        @media (max-width: 600px) {
+            body { background-attachment: scroll; }
+            .ide-bar { padding: 10px 14px; }
+            .top-nav-group { gap: 6px; }
+            .nav-pill-btn { padding: 5px 11px; font-size: 0.8rem; }
+            .settings-gear-btn { width: 32px; height: 32px; }
+            .gear-dropdown-menu { left: 0; right: auto; width: 230px; }
+            .container { padding: 20px 12px; }
+            .hero h1 { font-size: 1.55rem; }
+            .hero p { font-size: 0.84rem; }
+            .scene-3d { height: 295px; perspective: 1000px; }
+            .carousel-3d, .team-card { width: 146px; height: 196px; }
+            .team-card { padding: 14px 8px; border-radius: 14px; }
+            .avatar-container { width: 64px; height: 64px; margin-bottom: 10px; }
+            .team-card h3 { font-size: 0.84rem; }
+            .floor-glow { width: 220px; height: 220px; bottom: 2px; }
+            .profile-view, .articles-page-view { padding: 14px 10px; border-radius: 14px; }
+            .blank-articles-canvas { padding: 14px; min-height: 380px; }
+            .blank-article-textarea { min-height: 340px; }
+            .onboarding-card { padding: 24px 18px; border-radius: 20px; }
+            .onboarding-title { font-size: 1.32rem; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="reading-progress-bar-wrap" id="readingProgressWrap">
-        <div class="reading-progress-bar" id="readingProgressBar"></div>
-    </div>
+    <div id="onboardingFlowOverlay" class="onboarding-overlay">
+        <div class="onboarding-card">
+            <div class="onboarding-stepper">
+                <div class="step-pill active" id="stepPill1"></div>
+                <div class="step-pill" id="stepPill2"></div>
+            </div>
 
-    <div id="welcomePopupModal" class="modal-overlay" style="display: flex;">
-        <div class="modal-box" style="max-width: 500px;">
-            <div class="modal-icon"><i class="fa-solid fa-code"></i></div>
-            <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 12px;">أهلاً بك في CodeCraft 3D</h3>
-            <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px;">
-                منصة هندسية تقنية متكاملة لتجميع رواد ومطوري البرمجيات، استعراض الملفات الشخصية ثلاثية الأبعاد، المهارات البرمجية، والمقالات التقنية المتقدمة.
-            </p>
-            <button type="button" class="modal-btn modal-btn-confirm" onclick="closeWelcomePopup()" style="padding: 12px; font-size: 1.1rem;">
-                <i class="fa-solid fa-arrow-left"></i> ابدأ تصفح المنصة
-            </button>
+            <div id="welcomeStepScreen">
+                <div class="ministry-badge">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>مشروع الصف الثاني بكالوريا - وزارة التربية والتعليم</span>
+                </div>
+                <h2 class="onboarding-title" id="welcomeScreenHeading">مشروع الصف الثاني بكالوريا - وزارة التربية والتعليم</h2>
+                <p class="onboarding-subtitle" id="welcomeScreenSub">مرحباً بك في منصة CodeCraft 3D التعليمية والتقنية المخصصة لعرض المشاريع والملفات التفاعلية والمقالات بكل وضوح وسلاسة.</p>
+
+                <div class="welcome-display-box">
+                    <div class="welcome-project-heading">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span id="welcomeCustomTitleText">مشروع الصف الثاني بكالوريا - وزارة التربية والتعليم</span>
+                    </div>
+                    <div class="welcome-message-text" id="welcomeCustomBodyText">أهلاً وسهلاً بكم في عرض مشروع الصف الثاني بكالوريا تحت إشراف وتوجهات وزارة التربية والتعليم. نتمنى لكم تجربة تصفح ممتعة ومفيدة، ويمكنكم الانتقال للشاشة التالية لتسجيل الدخول أو المتابعة في وضع الزائر.</div>
+                </div>
+
+                <div class="onboarding-actions-row">
+                    <button type="button" class="btn-primary-modern" onclick="goToLoginStep()">
+                        <span>التالي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="loginStepScreen" style="display: none;">
+                <div class="ministry-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>بوابة الدخول - مشروع الصف الثاني بكالوريا</span>
+                </div>
+                <h2 class="onboarding-title">تسجيل الدخول</h2>
+                <p class="onboarding-subtitle">أدخل الـ ID وكلمة المرور للدخول بصلاحيات الإدارة، أو اختر وضع الزائر لاستعراض المحتوى فقط.</p>
+
+                <div class="onboarding-input-group">
+                    <label class="onboarding-label" for="loginIdInput">المعرف (ID)</label>
+                    <input type="text" id="loginIdInput" class="onboarding-input" placeholder="أدخل الـ ID" autocomplete="username" onkeyup="if(event.key === 'Enter') submitOnboardingLogin()">
+                </div>
+
+                <div class="onboarding-input-group">
+                    <label class="onboarding-label" for="loginPasswordInput">كلمة المرور (Password)</label>
+                    <input type="password" id="loginPasswordInput" class="onboarding-input" placeholder="أدخل كلمة المرور" autocomplete="current-password" onkeyup="if(event.key === 'Enter') submitOnboardingLogin()">
+                </div>
+
+                <div id="authStatusBanner" class="auth-status-banner">
+                    <span class="check-circle-badge" id="authStatusIconWrap"><i class="fa-solid fa-check"></i></span>
+                    <span id="authStatusMessage"></span>
+                </div>
+
+                <div class="onboarding-actions-row">
+                    <button type="button" class="btn-secondary-modern" onclick="goToWelcomeStep()">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>السابق</span>
+                    </button>
+                    <button type="button" class="btn-primary-modern" onclick="submitOnboardingLogin()">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>تسجيل الدخول</span>
+                    </button>
+                </div>
+
+                <button type="button" class="btn-guest-modern" onclick="enterGuestMode()">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>وضع الزائر (مشاهدة المحتوى فقط بدون تعديل)</span>
+                </button>
+            </div>
         </div>
     </div>
+
+    <input type="file" id="fullSiteBgInput" accept="image/*" style="display: none;" onchange="handleFullSiteBgUpload(event)">
 
     <div class="ide-bar">
-        <div class="ide-dots">
-            <div class="dot dot-red"></div>
-            <div class="dot dot-yellow"></div>
-            <div class="dot dot-green"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="brand-mark">&lt;CodeCraft /&gt;</div>
+            <span class="session-mode-chip" id="sessionModeChip"><i class="fa-solid fa-eye"></i> وضع الزائر</span>
         </div>
-        <div class="ide-title">index.html - CodeCraft Studio</div>
-        <div class="top-nav-actions">
-            <button type="button" class="articles-nav-btn" id="articlesNavBtn" onclick="openArticlesPage()">
-                <i class="fa-solid fa-newspaper"></i>
-                <span>المقالات</span>
-            </button>
-            <button type="button" class="admin-login-trigger" id="adminTriggerBtn" onclick="openAdminModal()">
-                <i class="fa-solid fa-lock"></i>
-                <span id="adminTriggerText">دخول الآدمن</span>
-            </button>
+
+        <div class="top-nav-group">
+            <button type="button" class="nav-pill-btn active" id="homeNavBtn" onclick="goHome()">الرئيسية</button>
+            <button type="button" class="nav-pill-btn" id="articlesNavBtn" onclick="openArticlesPage()">المقالات</button>
+            <button type="button" class="nav-pill-btn" id="themeModeToggleBtn" onclick="toggleDayNightMode()" title="تبديل الوضع الصباحي والمسائي"><i class="fa-solid fa-sun" id="themeModeIcon"></i></button>
+
+            <div class="settings-gear-wrap" id="settingsGearWrap">
+                <button type="button" class="settings-gear-btn" id="settingsGearBtn" onclick="toggleGearMenu(event)" title="إعدادات الأدمن">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+
+                <div class="gear-dropdown-menu" id="gearDropdownMenu">
+                    <div class="gear-menu-section-label">المظهر والإعدادات</div>
+
+                    <button type="button" class="gear-menu-item" onclick="closeGearMenu(); openButtonsColorModal();">
+                        <span class="item-left"><i class="fa-solid fa-fill-drip menu-ico"></i><span>تغيير الألوان</span></span>
+                    </button>
+
+                    <button type="button" class="gear-menu-item" onclick="closeGearMenu(); triggerFullSiteBgPicker();">
+                        <span class="item-left"><i class="fa-solid fa-image menu-ico"></i><span>تغيير الخلفية</span></span>
+                    </button>
+
+                    <button type="button" class="gear-menu-item admin-only-menu-item" id="gearEditWelcomeBtn" onclick="closeGearMenu(); openEditWelcomeModal();">
+                        <span class="item-left"><i class="fa-solid fa-pen-to-square menu-ico"></i><span>تعديل الترحيب</span></span>
+                    </button>
+
+                    <button type="button" class="gear-menu-item admin-only-menu-item" id="gearThemeSettingsBtn" onclick="closeGearMenu(); openThemeModal();">
+                        <span class="item-left"><i class="fa-solid fa-palette menu-ico"></i><span>إعدادات الثيم المتقدمة</span></span>
+                    </button>
+
+                    <button type="button" class="gear-menu-item admin-only-menu-item" id="gearAddCustomBtn" onclick="closeGearMenu(); openAddCustomButtonModal();">
+                        <span class="item-left"><i class="fa-solid fa-plus menu-ico"></i><span>إضافة زر مخصص</span></span>
+                    </button>
+
+                    <button type="button" class="gear-menu-item admin-only-menu-item" id="gearEditSupportBtn" onclick="closeGearMenu(); openEditSupportModal();">
+                        <span class="item-left"><i class="fa-solid fa-headset menu-ico"></i><span>تعديل بيانات الدعم</span></span>
+                    </button>
+
+                    <button type="button" class="gear-menu-item admin-only-menu-item" id="gearChangePassBtn" onclick="closeGearMenu(); openChangePasswordModal();">
+                        <span class="item-left"><i class="fa-solid fa-key menu-ico"></i><span>تغيير باسورد الأدمن</span></span>
+                    </button>
+
+                    <button type="button" class="gear-menu-item danger-item admin-only-menu-item" id="gearResetSiteBtn" onclick="closeGearMenu(); confirmResetSite();">
+                        <span class="item-left"><i class="fa-solid fa-rotate-right menu-ico"></i><span>إعادة ضبط الموقع</span></span>
+                    </button>
+
+                    <button type="button" class="gear-menu-item" onclick="closeGearMenu(); reopenOnboardingFlow(1);">
+                        <span class="item-left"><i class="fa-solid fa-wand-magic-sparkles menu-ico"></i><span>شاشة الترحيب والدخول</span></span>
+                    </button>
+
+                    <div class="gear-divider"></div>
+
+                    <button type="button" class="gear-menu-item danger-item" id="gearAdminLogoutBtn" onclick="closeGearMenu(); confirmAdminLogout();">
+                        <span class="item-left">
+                            <i class="fa-solid fa-right-from-bracket menu-ico"></i>
+                            <span>تسجيل خروج الأدمن</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="editWelcomeModal" class="modal-overlay" onclick="if(event.target === this) closeEditWelcomeModal()">
+        <div class="modal-box" style="max-width: 460px;">
+            <div class="modal-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+            <h3>تعديل الترحيب</h3>
+            <p>تعديل العنوان والكلام الترحيبي في شاشة البداية (للأدمن فقط)</p>
+
+            <div class="form-group" style="margin-bottom: 10px;">
+                <label>عنوان الترحيب</label>
+                <input type="text" id="welcomeTitleInput" class="modal-input" placeholder="مشروع الصف الثاني بكالوريا - وزارة التربية والتعليم">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label>كلام الترحيب</label>
+                <textarea id="welcomeBodyInput" class="modal-input" rows="4" style="resize: vertical; line-height: 1.7;" placeholder="اكتب كلام الترحيب هنا..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-btn-confirm" onclick="saveWelcomeScreenContent()">حفظ الترحيب</button>
+                <button type="button" class="modal-btn modal-btn-cancel" onclick="closeEditWelcomeModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="buttonsColorModal" class="modal-overlay" onclick="if(event.target === this) closeButtonsColorModal()">
+        <div class="modal-box">
+            <div class="modal-icon" style="color: var(--btn-color); border-color: var(--btn-color);"><i class="fa-solid fa-fill-drip"></i></div>
+            <h3>تغيير الألوان</h3>
+            <p>اختر لون الأزرار والعناصر التفاعلية أو حدد لوناً مخصصاً</p>
+
+            <div class="btn-palette-row">
+                <button type="button" class="btn-color-swatch" style="background: #00e5ff;" onclick="selectButtonColorPreset('#00e5ff', '#051018')" title="سماوي"></button>
+                <button type="button" class="btn-color-swatch" style="background: #10b981;" onclick="selectButtonColorPreset('#10b981', '#051018')" title="أخضر زمردي"></button>
+                <button type="button" class="btn-color-swatch" style="background: #f59e0b;" onclick="selectButtonColorPreset('#f59e0b', '#051018')" title="ذهبي"></button>
+                <button type="button" class="btn-color-swatch" style="background: #ec4899;" onclick="selectButtonColorPreset('#ec4899', '#ffffff')" title="وردي"></button>
+                <button type="button" class="btn-color-swatch" style="background: #8b5cf6;" onclick="selectButtonColorPreset('#8b5cf6', '#ffffff')" title="بنفسجي"></button>
+                <button type="button" class="btn-color-swatch" style="background: #ef4444;" onclick="selectButtonColorPreset('#ef4444', '#ffffff')" title="أحمر"></button>
+            </div>
+
+            <div class="form-group" style="text-align: right; margin-bottom: 12px;">
+                <label style="color: var(--primary); font-size: 0.88rem;">لون مخصص</label>
+                <input type="color" id="customButtonsColorPicker" value="#00e5ff" style="width: 100%; height: 40px; border-radius: 8px; border: none; cursor: pointer; background: transparent;">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-btn-confirm" onclick="applyCustomButtonsColor()">تطبيق اللون</button>
+                <button type="button" class="modal-btn modal-btn-cancel" onclick="resetButtonsColorDefault()">افتراضي</button>
+                <button type="button" class="modal-btn modal-btn-cancel" onclick="closeButtonsColorModal()">إغلاق</button>
+            </div>
         </div>
     </div>
 
@@ -963,8 +1356,7 @@
         
         <div id="homeView">
             <div class="hero">
-                <span class="code-tag">&lt;CodeCraft /&gt;</span>
-                <h1>فكرة الموقع والأعضاء المؤسسون</h1>
+                <h1>تعرّف على فريق CodeCraft</h1>
                 <p>موقع عصري يجمع رواد البرمجة وتطوير الويب في بيئة تقنية متكاملة. يمكنك تدوير الدائرة بإصبعك أو الماوس، والضغط على أي عضو لعرض ملفه!</p>
                 
                 <div class="controls-toolbar">
@@ -985,145 +1377,30 @@
             </div>
         </div>
 
-        <!-- صفحة المقالات الرئيسية وبداخلها 5 صفحات -->
         <div id="articlesPageView" class="articles-page-view">
-            <div class="articles-header-box">
-                <div>
-                    <h2><i class="fa-solid fa-book-open"></i> المقالات</h2>
-                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 6px;">
-                        تحتوي على 5 صفحات مخصصة للمقالات والموسوعات الطويلة (دعم كامل لأكثر من 5,000 كلمة لكل صفحة).
-                    </p>
+            <div class="top-actions-bar">
+                <div class="word-counter-badge">
+                    <span id="wordCountText">0 كلمة</span>
+                    <span>|</span>
+                    <span id="charCountText">0 حرف</span>
                 </div>
-                <div class="admin-action-group">
-                    <button type="button" class="utility-btn" id="focusModeBtn" onclick="toggleFocusReadingMode()">
-                        <i class="fa-solid fa-eye"></i>
-                        <span>وضع قراءة مريح</span>
-                    </button>
-                    <button type="button" class="admin-control-btn" id="renameSubpageBtn" onclick="openRenameSubpageModal()">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                        <span>تعديل اسم الصفحة</span>
-                    </button>
-                    <button type="button" class="back-btn" onclick="goHome()">
-                        <i class="fa-solid fa-arrow-right"></i> العودة للرئيسية
-                    </button>
-                </div>
-            </div>
-
-            <!-- بحث سريع داخل الصفحات الخمس -->
-            <div class="articles-search-row">
-                <div class="search-container" style="max-width: 100%;">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" id="articlesSearchInput" class="search-input" placeholder="ابحث عن كلمة أو عنوان داخل الصفحات الخمس..." oninput="searchAcrossArticlePages()">
-                </div>
-                <div class="article-search-results" id="articleSearchResults"></div>
-            </div>
-
-            <div class="subpages-tabs" id="subpagesTabs"></div>
-
-            <div class="subpage-panel">
-                <div class="subpage-top-meta">
-                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                        <div>
-                            <span style="color: var(--primary); font-weight: 800; font-size: 1.15rem;" id="activeSubpageTabTitle">صفحة 1</span>
-                            <span style="color: var(--text-muted); font-size: 0.85rem; margin-right: 10px;" id="activeSubpageIndexLabel">(1 من 5)</span>
-                        </div>
-                        <button type="button" class="photos-page-btn" id="subpagePhotosBtn" onclick="openSubpagePhotosPage()">
-                            <i class="fa-solid fa-images"></i>
-                            <span>الصور</span>
-                        </button>
-                    </div>
-                    <div class="meta-badges-group">
-                        <div class="read-time-badge" id="subpageReadTime">
-                            <i class="fa-regular fa-clock"></i>
-                            <span id="readTimeText">0 دقيقة قراءة</span>
-                        </div>
-                        <div class="word-counter-badge" id="subpageWordCounter">
-                            <i class="fa-solid fa-file-word"></i>
-                            <span id="wordCountText">0 كلمة</span>
-                            <span>|</span>
-                            <span id="charCountText">0 حرف</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- أزرار نسخ وتصدير المقال -->
-                <div class="article-toolbar-actions">
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" class="utility-btn" onclick="copyCurrentArticle()">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>نسخ المقال</span>
-                        </button>
-                        <button type="button" class="utility-btn" onclick="exportCurrentArticleTxt()">
-                            <i class="fa-solid fa-file-arrow-down"></i>
-                            <span>تصدير (.txt)</span>
-                        </button>
-                    </div>
-                    <span style="font-size: 0.82rem; color: var(--text-muted);" id="readingPercentLabel">نسبة القراءة: 0%</span>
-                </div>
-
-                <!-- فهرس تلقائي للفقرات والأقسام -->
-                <div class="toc-box" id="articleTocBox" style="display: none;">
-                    <div class="toc-title"><i class="fa-solid fa-list-ul"></i> فهرس سريع لأقسام المقال</div>
-                    <div class="toc-list" id="articleTocList"></div>
-                </div>
-
-                <div class="long-article-reader">
-                    <h3 id="displayLongArticleTitle">عنوان المقال</h3>
-                    <div class="last-updated-label" id="displayLastUpdated">
-                        <i class="fa-regular fa-calendar-check"></i>
-                        <span>آخر تحديث: لم يتم التعديل بعد</span>
-                    </div>
-                    <div class="long-article-body" id="displayLongArticleContent" onscroll="updateReadingProgress()"></div>
-                </div>
-
-                <div class="long-editor-box" id="longArticleEditorBox">
-                    <div class="section-title" style="margin-bottom: 14px;">
-                        <i class="fa-solid fa-feather-pointed"></i> تحرير محتوى الصفحة الحالية (أدمن فقط - يدعم +5,000 كلمة)
-                    </div>
-                    <div class="form-group" style="margin-bottom: 14px;">
-                        <label>عنوان المقال داخل الصفحة</label>
-                        <input type="text" id="longArticleTitleInput" class="topic-title-input" placeholder="اكتب عنوان المقال...">
-                    </div>
-                    <div class="form-group">
-                        <label>نص المقال الطويل (يمكنك كتابة أكثر من 5,000 كلمة)</label>
-                        <textarea id="longArticleTextarea" class="long-textarea" placeholder="ابدأ بكتابة المقال الطويل هنا (يدعم أكثر من 5,000 كلمة)..." oninput="updateLiveWordCount()"></textarea>
-                    </div>
-                    <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
-                        <button type="button" class="save-topic-btn" onclick="saveLongSubpageArticle()">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> حفظ المقال ومزامنته
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- صفحة الصور الفارغة لكل صفحة داخل المقالات -->
-        <div id="subpagePhotosView" class="subpage-photos-view">
-            <div class="photos-blank-header">
-                <h2>
-                    <i class="fa-solid fa-images"></i>
-                    <span>الصور - <span id="photosPageSubpageName">صفحة 1</span></span>
-                </h2>
-                <button type="button" class="back-btn" onclick="backToArticlesFromPhotos()">
-                    <i class="fa-solid fa-arrow-right"></i> العودة للمقالات
+                <button type="button" class="back-btn" onclick="goHome()">
+                    <span>العودة للرئيسية</span>
                 </button>
             </div>
 
-            <div class="admin-photo-uploader-box" id="adminPhotoUploaderBox">
-                <div style="color: var(--text-muted); font-size: 0.92rem;">
-                    <i class="fa-solid fa-shield-halved" style="color: var(--accent);"></i>
-                    <span>وضع الأدمن: يمكنك رفع صورة أو أكثر من جهازك لهذه الصفحة.</span>
-                </div>
-                <div>
-                    <input type="file" id="subpagePhotoUploadInput" accept="image/*" multiple style="display: none;" onchange="handleSubpagePhotosUpload(event)">
-                    <button type="button" class="admin-control-btn authorized" onclick="document.getElementById('subpagePhotoUploadInput').click()">
-                        <i class="fa-solid fa-upload"></i>
-                        <span>رفع صور من الجهاز</span>
-                    </button>
+            <div class="blank-articles-canvas">
+                <div class="blank-article-reader" id="blankArticleReader"></div>
+
+                <div class="blank-article-editor" id="blankArticleEditor">
+                    <textarea id="blankArticleTextarea" class="blank-article-textarea" placeholder="اكتب مقالك هنا (يدعم أكثر من 5,000 كلمة)..." oninput="updateBlankArticleCounter()"></textarea>
+                    <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
+                        <button type="button" class="save-topic-btn" onclick="saveBlankArticle()">
+                            <i class="fa-solid fa-check"></i> حفظ المقال
+                        </button>
+                    </div>
                 </div>
             </div>
-
-            <div class="photos-gallery-grid" id="subpagePhotosGallery"></div>
         </div>
 
         <div id="profileView" class="profile-view">
@@ -1156,15 +1433,15 @@
                     <p class="role" id="pRole">المسمى الوظيفي</p>
                     
                     <div class="profile-color-picker-box">
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">اختر لون البروفايل:</span>
-                        <div class="color-preset-btn" style="background: #00f2fe;" onclick="setProfileTheme('#00f2fe')"></div>
+                        <span style="font-size: 0.84rem; color: var(--text-muted);">لون البروفايل:</span>
+                        <div class="color-preset-btn" style="background: #00e5ff;" onclick="setProfileTheme('#00e5ff')"></div>
                         <div class="color-preset-btn" style="background: #10b981;" onclick="setProfileTheme('#10b981')"></div>
                         <div class="color-preset-btn" style="background: #f59e0b;" onclick="setProfileTheme('#f59e0b')"></div>
                         <div class="color-preset-btn" style="background: #ec4899;" onclick="setProfileTheme('#ec4899')"></div>
                         <div class="color-preset-btn" style="background: #8b5cf6;" onclick="setProfileTheme('#8b5cf6')"></div>
                     </div>
 
-                    <div class="social-links" style="margin-top: 15px;">
+                    <div class="social-links" style="margin-top: 14px;">
                         <a href="#" class="social-btn" title="تويتر / إكس"><i class="fa-brands fa-x-twitter"></i></a>
                         <a href="#" class="social-btn" title="لينكد إن"><i class="fa-brands fa-linkedin"></i></a>
                         <a href="#" class="social-btn" title="جيت هاب"><i class="fa-brands fa-github"></i></a>
@@ -1193,92 +1470,26 @@
 
         <div class="footer-row">
             <p>جميع الحقوق محفوظة © 2026 - منصة CodeCraft</p>
-            <div class="support-btn-group" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <button type="button" class="support-btn" onclick="openSupportModal()">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>الدعم الفني</span>
-                </button>
-                <button type="button" class="admin-password-btn" id="changePassBtn" onclick="openChangePasswordModal()">
-                    <i class="fa-solid fa-key"></i>
-                    <span>تغيير باسورد الآدمن</span>
-                </button>
-                <button type="button" class="admin-theme-btn" id="themeSettingsBtn" onclick="openThemeModal()">
-                    <i class="fa-solid fa-palette"></i>
-                    <span>إعدادات الثيم والخلفية</span>
-                </button>
-                <button type="button" class="admin-add-custom-btn" id="addCustomBtn" onclick="openAddCustomButtonModal()">
-                    <i class="fa-solid fa-plus"></i>
-                    <span>إضافة زر مخصص</span>
-                </button>
-                <button type="button" class="admin-edit-support-btn" id="editSupportBtn" onclick="openEditSupportModal()">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>تعديل الدعم</span>
-                </button>
-                <button type="button" class="admin-reset-btn" id="resetSiteBtn" onclick="confirmResetSite()">
-                    <i class="fa-solid fa-rotate-right"></i>
-                    <span>إعادة ضبط الموقع</span>
-                </button>
-            </div>
+            <button type="button" class="support-btn" onclick="openSupportModal()">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>الدعم الفني</span>
+            </button>
+            <button type="button" class="guest-login-return-btn" id="guestReturnLoginBtn" onclick="reopenOnboardingFlow(2)">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>العوده لصفحه تسجيل الدخول</span>
+            </button>
         </div>
     </footer>
-
-    <!-- معاينة الصورة بالحجم الكامل -->
-    <div id="photoLightboxModal" class="modal-overlay" onclick="if(event.target === this) closePhotoLightbox()">
-        <div class="modal-box" style="max-width: 720px; padding: 18px;">
-            <img id="lightboxImgSrc" src="" alt="" style="width: 100%; max-height: 72vh; object-fit: contain; border-radius: 12px; display: block;">
-            <div class="modal-actions">
-                <button type="button" class="modal-btn modal-btn-cancel" onclick="closePhotoLightbox()">إغلاق</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة تعديل اسم الصفحة الفرعية للأدمن -->
-    <div id="renameSubpageModal" class="modal-overlay" onclick="if(event.target === this) closeRenameSubpageModal()">
-        <div class="modal-box">
-            <div class="modal-icon"><i class="fa-solid fa-tag"></i></div>
-            <h3>تعديل اسم الصفحة</h3>
-            <p>اكتب الاسم الجديد للصفحة المحددة داخل قسم المقالات</p>
-            <input type="text" id="renameSubpageInput" class="modal-input" placeholder="مثال: أساسيات الذكاء الاصطناعي" onkeyup="if(event.key === 'Enter') saveSubpageName()">
-            <div class="modal-actions">
-                <button type="button" class="modal-btn modal-btn-confirm" onclick="saveSubpageName()">حفظ الاسم</button>
-                <button type="button" class="modal-btn modal-btn-cancel" onclick="closeRenameSubpageModal()">إلغاء</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="adminModal" class="modal-overlay" onclick="if(event.target === this) closeAdminModal()">
-        <div class="modal-box" id="loginModalContent">
-            <div class="modal-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <h3>لوحة تحكم الآدمن</h3>
-            <p>أدخل كلمة المرور لتفعيل صلاحيات التعديل</p>
-            <input type="password" id="adminPassInput" class="modal-input" placeholder="••••••" style="text-align: center; letter-spacing: 3px; font-family: 'Fira Code', monospace;" onkeyup="if(event.key === 'Enter') verifyAdminPassword()">
-            <div class="modal-error" id="adminErrorMsg" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 10px;"></div>
-            <div class="modal-actions">
-                <button type="button" class="modal-btn modal-btn-confirm" onclick="verifyAdminPassword()">دخول</button>
-                <button type="button" class="modal-btn modal-btn-cancel" onclick="closeAdminModal()">إلغاء</button>
-            </div>
-        </div>
-
-        <div class="modal-box" id="logoutModalContent" style="display: none;">
-            <div class="modal-icon" style="color: var(--accent); border-color: var(--accent);"><i class="fa-solid fa-user-check"></i></div>
-            <h3>وضع الآدمن مفعل</h3>
-            <p>هل تريد تسجيل الخروج وإخفاء أزرار التحكم؟</p>
-            <div class="modal-actions">
-                <button type="button" class="modal-btn modal-btn-danger" onclick="confirmAdminLogout()">تسجيل الخروج</button>
-                <button type="button" class="modal-btn modal-btn-cancel" onclick="closeAdminModal()">إلغاء</button>
-            </div>
-        </div>
-    </div>
 
     <div id="changePasswordModal" class="modal-overlay" onclick="if(event.target === this) closeChangePasswordModal()">
         <div class="modal-box">
             <div class="modal-icon" style="color: #8b5cf6; border-color: #8b5cf6;"><i class="fa-solid fa-key"></i></div>
-            <h3>تغيير كلمة مرور الآدمن</h3>
+            <h3>تغيير كلمة مرور الأدمن</h3>
             <p>أدخل الباسورد الحالي ثم الباسورد الجديد</p>
             <input type="password" id="oldPassInput" class="modal-input" placeholder="كلمة المرور الحالية" style="text-align: center;">
             <input type="password" id="newPassInput" class="modal-input" placeholder="كلمة المرور الجديدة" style="text-align: center;">
             <input type="password" id="confirmPassInput" class="modal-input" placeholder="تأكيد كلمة المرور الجديدة" style="text-align: center;">
-            <div class="modal-error" id="changePassErrorMsg" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 10px;"></div>
+            <div class="modal-error" id="changePassErrorMsg" style="color: var(--danger); font-size: 0.84rem; margin-bottom: 10px;"></div>
             <div class="modal-actions">
                 <button type="button" class="modal-btn modal-btn-confirm" onclick="saveNewAdminPassword()">حفظ الباسورد الجديد</button>
                 <button type="button" class="modal-btn modal-btn-cancel" onclick="closeChangePasswordModal()">إلغاء</button>
@@ -1293,13 +1504,13 @@
             <p>اختر اللون الأساسي أو ارفع صورة خلفية من جهازك</p>
             
             <div class="form-group" style="text-align: right; margin-bottom: 12px;">
-                <label style="color: var(--primary); font-size: 0.9rem;">اللون الأساسي العام</label>
-                <input type="color" id="primaryColorPicker" value="#00f2fe" style="width: 100%; height: 40px; border-radius: 8px; border: none; cursor: pointer; background: transparent;">
+                <label style="color: var(--primary); font-size: 0.88rem;">اللون الأساسي العام</label>
+                <input type="color" id="primaryColorPicker" value="#00e5ff" style="width: 100%; height: 40px; border-radius: 8px; border: none; cursor: pointer; background: transparent;">
             </div>
 
-            <div class="form-group" style="text-align: right; margin-bottom: 15px;">
-                <label style="color: var(--primary); font-size: 0.9rem;">رفع صورة خلفية من الجهاز</label>
-                <input type="file" id="bgImageFileInput" accept="image/*" class="modal-input" style="padding: 8px; font-size: 0.9rem;">
+            <div class="form-group" style="text-align: right; margin-bottom: 14px;">
+                <label style="color: var(--primary); font-size: 0.88rem;">رفع صورة خلفية من الجهاز</label>
+                <input type="file" id="bgImageFileInput" accept="image/*" class="modal-input" style="padding: 8px; font-size: 0.86rem;">
             </div>
 
             <div class="modal-actions">
@@ -1327,17 +1538,17 @@
             <div class="modal-icon" style="color: #25d366; border-color: #25d366;"><i class="fa-solid fa-headset"></i></div>
             <h3>خدمة الدعم الفني</h3>
             <div class="support-card">
-                <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=SupportAgent&backgroundColor=0f172a" alt="الدعم" class="support-avatar" id="supportAvatarImg">
+                <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=SupportAgent&backgroundColor=0c1b29" alt="الدعم" class="support-avatar" id="supportAvatarImg">
                 <div class="support-info">
                     <h4 id="supportAgentName">محمد شعبان</h4>
                     <p id="supportAgentTitle">مسؤول الدعم</p>
                 </div>
             </div>
             <a href="#" id="supportWhatsappLink" target="_blank" class="whatsapp-direct-btn">
-                <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i>
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i>
                 <span>مراسلة واتساب</span>
             </a>
-            <div class="modal-actions" style="margin-top: 15px;">
+            <div class="modal-actions" style="margin-top: 14px;">
                 <button type="button" class="modal-btn modal-btn-cancel" onclick="closeSupportModal()">إغلاق</button>
             </div>
         </div>
@@ -1404,467 +1615,416 @@
             setTimeout(() => { toast.classList.remove('show'); }, 3000);
         }
 
-        function closeWelcomePopup() {
-            document.getElementById('welcomePopupModal').style.display = 'none';
+        const _lexiconLatina = {
+            "aether": "c", "nox": "o", "lux": "d", "veritas": "r",
+            "ignis": "a", "ventus": "f", "terra": "t", "unum": "1",
+            "duo": "2", "tres": "3", "septem": "7", "quinque": "5"
+        };
+
+        function _decodereLatina(phrasis) {
+            return phrasis.split(" ").map(v => _lexiconLatina[v] || "").join("");
         }
 
-        let siteTheme = JSON.parse(localStorage.getItem('codecraft_theme')) || { primary: '#00f2fe', bgImage: '' };
+        const _kId = _decodereLatina("aether nox nox lux aether veritas ignis ventus terra unum duo tres");
+        const _kDef = _decodereLatina("septem quinque duo tres duo unum");
+
+        let isGuestMode = localStorage.getItem('codecraft_guest_mode') === 'true';
+
+        const defaultWelcomeData = {
+            title: "مشروع الصف الثاني بكالوريا - وزارة التربية والتعليم",
+            body: "أهلاً وسهلاً بكم في عرض مشروع الصف الثاني بكالوريا تحت إشراف وتوجهات وزارة التربية والتعليم. نتمنى لكم تجربة تصفح ممتعة ومفيدة، ويمكنكم الانتقال للشاشة التالية لتسجيل الدخول أو المتابعة في وضع الزائر."
+        };
+
+        let welcomeScreenData = JSON.parse(localStorage.getItem('codecraft_welcome_data')) || defaultWelcomeData;
+
+        function renderWelcomeScreenData() {
+            const titleEl = document.getElementById('welcomeCustomTitleText');
+            const bodyEl = document.getElementById('welcomeCustomBodyText');
+            const headingEl = document.getElementById('welcomeScreenHeading');
+            const titleInput = document.getElementById('welcomeTitleInput');
+            const bodyInput = document.getElementById('welcomeBodyInput');
+
+            const t = welcomeScreenData.title || defaultWelcomeData.title;
+            const b = welcomeScreenData.body || defaultWelcomeData.body;
+
+            if (titleEl) titleEl.innerText = t;
+            if (bodyEl) bodyEl.textContent = b;
+            if (headingEl) headingEl.innerText = t;
+            if (titleInput) titleInput.value = t;
+            if (bodyInput) bodyInput.value = b;
+        }
+
+        function openEditWelcomeModal() {
+            if (!isAdminLoggedIn) {
+                showToast("هذه الميزة متاحة للأدمن فقط!");
+                return;
+            }
+            renderWelcomeScreenData();
+            document.getElementById('editWelcomeModal').style.display = 'flex';
+        }
+
+        function closeEditWelcomeModal() {
+            document.getElementById('editWelcomeModal').style.display = 'none';
+        }
+
+        function saveWelcomeScreenContent() {
+            if (!isAdminLoggedIn) {
+                showToast("هذه الميزة متاحة للأدمن فقط!");
+                return;
+            }
+            const titleInput = document.getElementById('welcomeTitleInput');
+            const bodyInput = document.getElementById('welcomeBodyInput');
+            const newTitle = (titleInput ? titleInput.value : '').trim() || defaultWelcomeData.title;
+            const newBody = (bodyInput ? bodyInput.value : '').trim() || defaultWelcomeData.body;
+
+            welcomeScreenData = { title: newTitle, body: newBody };
+            localStorage.setItem('codecraft_welcome_data', JSON.stringify(welcomeScreenData));
+            renderWelcomeScreenData();
+            closeEditWelcomeModal();
+            showToast("تم حفظ كلام الترحيب بنجاح!");
+            if (typeof saveArticleToSupabase === 'function') {
+                saveArticleToSupabase("WELCOME_SCREEN_DATA", JSON.stringify(welcomeScreenData));
+            }
+        }
+
+        function updateStepperUI(stepNumber) {
+            const p1 = document.getElementById('stepPill1');
+            const p2 = document.getElementById('stepPill2');
+            if (stepNumber === 1) {
+                p1.className = 'step-pill active';
+                p2.className = 'step-pill';
+            } else {
+                p1.className = 'step-pill done';
+                p2.className = 'step-pill active';
+            }
+        }
+
+        function goToLoginStep() {
+            document.getElementById('welcomeStepScreen').style.display = 'none';
+            document.getElementById('loginStepScreen').style.display = 'block';
+            updateStepperUI(2);
+            const banner = document.getElementById('authStatusBanner');
+            if (banner) {
+                banner.className = 'auth-status-banner';
+                banner.style.display = 'none';
+            }
+        }
+
+        function goToWelcomeStep() {
+            document.getElementById('loginStepScreen').style.display = 'none';
+            document.getElementById('welcomeStepScreen').style.display = 'block';
+            updateStepperUI(1);
+            renderWelcomeScreenData();
+        }
+
+        function reopenOnboardingFlow(startStep = 1) {
+            const overlay = document.getElementById('onboardingFlowOverlay');
+            if (!overlay) return;
+            overlay.classList.remove('hidden');
+            if (startStep === 2) {
+                goToLoginStep();
+            } else {
+                goToWelcomeStep();
+            }
+        }
+
+        function enterMainWorkspace() {
+            const overlay = document.getElementById('onboardingFlowOverlay');
+            if (overlay) overlay.classList.add('hidden');
+            goHome();
+        }
+
+        function submitOnboardingLogin() {
+            const idVal = (document.getElementById('loginIdInput').value || '').trim();
+            const passVal = (document.getElementById('loginPasswordInput').value || '').trim();
+            const activePass = getStoredAdminPassword();
+            const banner = document.getElementById('authStatusBanner');
+            const msgEl = document.getElementById('authStatusMessage');
+            const iconWrap = document.getElementById('authStatusIconWrap');
+
+            if (idVal === _kId && passVal === activePass) {
+                isAdminLoggedIn = true;
+                isGuestMode = false;
+                localStorage.setItem('codecraft_admin', 'true');
+                localStorage.setItem('codecraft_guest_mode', 'false');
+                updateAdminUI();
+
+                banner.className = 'auth-status-banner success';
+                banner.style.display = 'flex';
+                iconWrap.innerHTML = '<i class="fa-solid fa-check"></i>';
+                msgEl.innerText = 'تم التحقق بنجاح — جاري الدخول إلى الشاشة الرئيسية...';
+
+                setTimeout(() => {
+                    enterMainWorkspace();
+                    showToast("تم تسجيل الدخول بنجاح!");
+                }, 650);
+            } else {
+                banner.className = 'auth-status-banner error';
+                banner.style.display = 'flex';
+                iconWrap.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                msgEl.innerText = 'بيانات الدخول غير صحيحة! يرجى التحقق من المدخلات.';
+            }
+        }
+
+        function enterGuestMode() {
+            isAdminLoggedIn = false;
+            isGuestMode = true;
+            localStorage.removeItem('codecraft_admin');
+            localStorage.setItem('codecraft_guest_mode', 'true');
+            closeGearMenu();
+            updateAdminUI();
+            enterMainWorkspace();
+            showToast("تم الدخول في وضع الزائر (المشاهدة فقط بدون تعديل)");
+        }
+
+        function toggleGearMenu(e) {
+            if (!isAdminLoggedIn) return;
+            e.stopPropagation();
+            const menu = document.getElementById('gearDropdownMenu');
+            const btn = document.getElementById('settingsGearBtn');
+            const isOpen = menu.classList.contains('open');
+            menu.classList.toggle('open', !isOpen);
+            btn.classList.toggle('open', !isOpen);
+        }
+
+        function closeGearMenu() {
+            const menu = document.getElementById('gearDropdownMenu');
+            const btn = document.getElementById('settingsGearBtn');
+            if (menu) menu.classList.remove('open');
+            if (btn) btn.classList.remove('open');
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('settingsGearWrap');
+            if (wrap && !wrap.contains(e.target)) {
+                closeGearMenu();
+            }
+        });
+
+        function getContrastTextColor(hexColor) {
+            const clean = String(hexColor || '#00e5ff').replace('#', '');
+            if (clean.length !== 6) return '#051018';
+            const r = parseInt(clean.substring(0, 2), 16);
+            const g = parseInt(clean.substring(2, 4), 16);
+            const b = parseInt(clean.substring(4, 6), 16);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return luminance > 0.58 ? '#051018' : '#ffffff';
+        }
+
+        let buttonTheme = JSON.parse(localStorage.getItem('codecraft_buttons_theme')) || {
+            color: '#00e5ff',
+            textColor: '#051018'
+        };
+
+        function applyButtonsTheme() {
+            const color = buttonTheme.color || '#00e5ff';
+            const textColor = buttonTheme.textColor || getContrastTextColor(color);
+            document.documentElement.style.setProperty('--btn-color', color);
+            document.documentElement.style.setProperty('--btn-text', textColor);
+            document.documentElement.style.setProperty('--primary', color);
+            document.documentElement.style.setProperty('--border-glow', color + '66');
+            const picker = document.getElementById('customButtonsColorPicker');
+            if (picker) picker.value = color;
+        }
+        applyButtonsTheme();
+
+        function openButtonsColorModal() {
+            const picker = document.getElementById('customButtonsColorPicker');
+            if (picker) picker.value = buttonTheme.color || '#00e5ff';
+            document.getElementById('buttonsColorModal').style.display = 'flex';
+        }
+
+        function closeButtonsColorModal() {
+            document.getElementById('buttonsColorModal').style.display = 'none';
+        }
+
+        async function persistButtonColor(color, textColor = null) {
+            buttonTheme = {
+                color: color,
+                textColor: textColor || getContrastTextColor(color)
+            };
+            localStorage.setItem('codecraft_buttons_theme', JSON.stringify(buttonTheme));
+            applyButtonsTheme();
+            closeButtonsColorModal();
+            showToast("تم تغيير الألوان بنجاح!");
+            if (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn && typeof saveArticleToSupabase === 'function') {
+                await saveArticleToSupabase("BUTTONS_THEME", JSON.stringify(buttonTheme));
+            }
+        }
+
+        function selectButtonColorPreset(color, textColor) {
+            persistButtonColor(color, textColor);
+        }
+
+        function applyCustomButtonsColor() {
+            const picker = document.getElementById('customButtonsColorPicker');
+            const chosen = picker ? picker.value : '#00e5ff';
+            persistButtonColor(chosen, getContrastTextColor(chosen));
+        }
+
+        function resetButtonsColorDefault() {
+            persistButtonColor('#00e5ff', '#051018');
+        }
+
+        function triggerFullSiteBgPicker() {
+            const input = document.getElementById('fullSiteBgInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handleFullSiteBgUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast("يرجى اختيار ملف صورة صالح!");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const dataUrl = e.target.result;
+                siteTheme.bgImage = dataUrl;
+                localStorage.setItem('codecraft_theme', JSON.stringify(siteTheme));
+                applySiteTheme();
+                showToast("تم تغيير خلفية الموقع بالكامل بنجاح!");
+                if (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn && typeof saveArticleToSupabase === 'function') {
+                    await saveArticleToSupabase("SITE_THEME", JSON.stringify(siteTheme));
+                }
+            };
+            reader.onerror = function() {
+                showToast("حدث خطأ أثناء قراءة الصورة من الجهاز.");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        let siteTheme = JSON.parse(localStorage.getItem('codecraft_theme')) || { primary: '', bgImage: '' };
         function applySiteTheme() {
-            document.documentElement.style.setProperty('--primary', siteTheme.primary);
-            document.documentElement.style.setProperty('--border-glow', siteTheme.primary + '66');
             if (siteTheme.bgImage) {
-                document.documentElement.style.setProperty('--custom-bg-image', `linear-gradient(rgba(11, 15, 25, 0.88), rgba(11, 15, 25, 0.88)), url('${siteTheme.bgImage}')`);
+                const safeUrl = String(siteTheme.bgImage).replace(/'/g, "%27");
+                const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+                const subtleTint = isLight
+                    ? 'rgba(255, 255, 255, 0.14)'
+                    : 'rgba(0, 0, 0, 0.18)';
+                document.documentElement.style.setProperty(
+                    '--custom-bg-image',
+                    `linear-gradient(${subtleTint}, ${subtleTint}), url('${safeUrl}')`
+                );
             } else {
                 document.documentElement.style.setProperty('--custom-bg-image', 'none');
             }
         }
         applySiteTheme();
 
-        // بيانات الصفحات الـ 5 داخل قسم المقالات (تدعم نصوص طويلة تتجاوز 5000 كلمة + صور لكل صفحة)
-        const defaultArticlePages = [
-            { id: 1, name: "الصفحة الأولى", title: "مقال الصفحة الأولى", content: "ابدأ بكتابة مقالك الطويل هنا (يدعم أكثر من 5,000 كلمة)...", updatedAt: "", photos: [] },
-            { id: 2, name: "الصفحة الثانية", title: "مقال الصفحة الثانية", content: "ابدأ بكتابة مقالك الطويل هنا (يدعم أكثر من 5,000 كلمة)...", updatedAt: "", photos: [] },
-            { id: 3, name: "الصفحة الثالثة", title: "مقال الصفحة الثالثة", content: "ابدأ بكتابة مقالك الطويل هنا (يدعم أكثر من 5,000 كلمة)...", updatedAt: "", photos: [] },
-            { id: 4, name: "الصفحة الرابعة", title: "مقال الصفحة الرابعة", content: "ابدأ بكتابة مقالك الطويل هنا (يدعم أكثر من 5,000 كلمة)...", updatedAt: "", photos: [] },
-            { id: 5, name: "الصفحة الخامسة", title: "مقال الصفحة الخامسة", content: "ابدأ بكتابة مقالك الطويل هنا (يدعم أكثر من 5,000 كلمة)...", updatedAt: "", photos: [] }
-        ];
-
-        let articlePagesData = JSON.parse(localStorage.getItem('codecraft_article_pages_5')) || JSON.parse(JSON.stringify(defaultArticlePages));
-        if (!Array.isArray(articlePagesData) || articlePagesData.length !== 5) {
-            articlePagesData = JSON.parse(JSON.stringify(defaultArticlePages));
-        }
-        articlePagesData = articlePagesData.map((p, i) => ({
-            id: p.id || (i + 1),
-            name: p.name || `صفحة ${i + 1}`,
-            title: p.title || `مقال صفحة ${i + 1}`,
-            content: typeof p.content === 'string' ? p.content : "",
-            updatedAt: p.updatedAt || "",
-            photos: Array.isArray(p.photos) ? p.photos : []
-        }));
-
-        let activeSubpageId = 1;
-        let isFocusReadingMode = false;
-
-        function getFormattedTimestamp() {
-            const now = new Date();
-            return now.toLocaleString('ar-EG', {
-                year: 'numeric',
-                month: 'short',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
+        function updateDayNightIcon(mode) {
+            const icon = document.getElementById('themeModeIcon');
+            const btn = document.getElementById('themeModeToggleBtn');
+            if (!icon) return;
+            if (mode === 'light') {
+                icon.className = 'fa-solid fa-moon';
+                if (btn) btn.title = 'التبديل إلى الوضع المسائي';
+            } else {
+                icon.className = 'fa-solid fa-sun';
+                if (btn) btn.title = 'التبديل إلى الوضع الصباحي';
+            }
         }
 
-        function countWordsAndChars(text) {
-            const clean = (text || '').trim();
+        function initDayNightMode() {
+            const savedMode = localStorage.getItem('codecraft_day_night') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedMode);
+            updateDayNightIcon(savedMode);
+            applySiteTheme();
+        }
+
+        function toggleDayNightMode() {
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('codecraft_day_night', next);
+            updateDayNightIcon(next);
+            applySiteTheme();
+        }
+
+        let blankArticleContent = localStorage.getItem('codecraft_blank_article_5000') || "";
+
+        function updateBlankArticleCounter(sourceText = null) {
+            const val = sourceText !== null
+                ? sourceText
+                : (document.getElementById('blankArticleTextarea') ? document.getElementById('blankArticleTextarea').value : blankArticleContent);
+            const clean = (val || '').trim();
             const words = clean ? clean.split(/\s+/).length : 0;
-            const chars = (text || '').length;
-            const readMinutes = words > 0 ? Math.max(1, Math.ceil(words / 200)) : 0;
-            return { words, chars, readMinutes };
+            const chars = (val || '').length;
+            document.getElementById('wordCountText').innerText = `${words.toLocaleString()} كلمة`;
+            document.getElementById('charCountText').innerText = `${chars.toLocaleString()} حرف`;
         }
 
-        function updateLiveWordCount() {
-            const textVal = document.getElementById('longArticleTextarea').value;
-            const stats = countWordsAndChars(textVal);
-            document.getElementById('wordCountText').innerText = `${stats.words.toLocaleString()} كلمة`;
-            document.getElementById('charCountText').innerText = `${stats.chars.toLocaleString()} حرف`;
-            document.getElementById('readTimeText').innerText = `${stats.readMinutes.toLocaleString()} دقيقة قراءة`;
-        }
-
-        function renderArticleBodyAndToc(content) {
-            const bodyEl = document.getElementById('displayLongArticleContent');
-            const tocBox = document.getElementById('articleTocBox');
-            const tocList = document.getElementById('articleTocList');
-
-            const rawText = content || '';
-            const paragraphs = rawText.split(/\n+/).map(p => p.trim()).filter(Boolean);
-
-            bodyEl.innerHTML = '';
-            tocList.innerHTML = '';
-
-            if (paragraphs.length === 0) {
-                bodyEl.textContent = '';
-                tocBox.style.display = 'none';
-                return;
-            }
-
-            const tocItems = [];
-            paragraphs.forEach((para, idx) => {
-                const pEl = document.createElement('div');
-                pEl.className = 'article-paragraph-anchor';
-                pEl.id = `article-para-${idx}`;
-                pEl.textContent = para;
-                if (idx < paragraphs.length - 1) {
-                    pEl.style.marginBottom = '14px';
-                }
-                bodyEl.appendChild(pEl);
-
-                const isHeadingLike = para.startsWith('#') || (para.length <= 75 && idx > 0 && !para.endsWith('.') && !para.endsWith('؟'));
-                if (isHeadingLike || (paragraphs.length >= 6 && idx % Math.ceil(paragraphs.length / 5) === 0)) {
-                    const cleanLabel = para.replace(/^#+\s*/, '').slice(0, 42);
-                    tocItems.push({ id: pEl.id, label: cleanLabel || `قسم ${idx + 1}` });
-                }
-            });
-
-            if (tocItems.length > 1) {
-                tocItems.forEach(item => {
-                    const chip = document.createElement('button');
-                    chip.type = 'button';
-                    chip.className = 'toc-chip';
-                    chip.innerText = item.label;
-                    chip.onclick = () => {
-                        const target = document.getElementById(item.id);
-                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    };
-                    tocList.appendChild(chip);
-                });
-                tocBox.style.display = 'block';
-            } else {
-                tocBox.style.display = 'none';
-            }
-        }
-
-        function updateReadingProgress() {
-            const bodyEl = document.getElementById('displayLongArticleContent');
-            const barEl = document.getElementById('readingProgressBar');
-            const labelEl = document.getElementById('readingPercentLabel');
-            if (!bodyEl || !barEl || !labelEl) return;
-
-            const maxScroll = bodyEl.scrollHeight - bodyEl.clientHeight;
-            let pct = 0;
-            if (maxScroll <= 0) {
-                pct = bodyEl.textContent.trim().length > 0 ? 100 : 0;
-            } else {
-                pct = Math.min(100, Math.max(0, Math.round((bodyEl.scrollTop / maxScroll) * 100)));
-            }
-            barEl.style.width = `${pct}%`;
-            labelEl.innerText = `نسبة القراءة: ${pct}%`;
-        }
-
-        function toggleFocusReadingMode() {
-            isFocusReadingMode = !isFocusReadingMode;
-            document.body.classList.toggle('focus-reading-mode', isFocusReadingMode);
-            const btn = document.getElementById('focusModeBtn');
-            btn.classList.toggle('active', isFocusReadingMode);
-            btn.innerHTML = isFocusReadingMode
-                ? `<i class="fa-solid fa-eye-slash"></i><span>إنهاء وضع القراءة</span>`
-                : `<i class="fa-solid fa-eye"></i><span>وضع قراءة مريح</span>`;
-            showToast(isFocusReadingMode ? "تم تفعيل وضع القراءة المريح" : "تم العودة للعرض العادي");
-        }
-
-        function copyCurrentArticle() {
-            const page = articlePagesData.find(p => p.id === activeSubpageId);
-            if (!page) return;
-            const fullText = `${page.title || page.name}\n\n${page.content || ''}`;
-            navigator.clipboard.writeText(fullText).then(() => {
-                showToast("تم نسخ المقال بالكامل!");
-            }).catch(() => {
-                showToast("تعذر النسخ التلقائي على هذا المتصفح");
-            });
-        }
-
-        function exportCurrentArticleTxt() {
-            const page = articlePagesData.find(p => p.id === activeSubpageId);
-            if (!page) return;
-            const titleText = page.title || page.name || `صفحة ${page.id}`;
-            const blob = new Blob([`${titleText}\n${'='.repeat(30)}\n\n${page.content || ''}`], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${titleText.replace(/[\\/:*?"<>|]/g, '_')}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast("تم تصدير المقال كملف TXT");
-        }
-
-        function searchAcrossArticlePages() {
-            const query = document.getElementById('articlesSearchInput').value.trim().toLowerCase();
-            const resultsBox = document.getElementById('articleSearchResults');
-            if (!query) {
-                resultsBox.classList.remove('visible');
-                resultsBox.innerHTML = '';
-                return;
-            }
-
-            const matches = [];
-            articlePagesData.forEach(page => {
-                const pageName = (page.name || '').toLowerCase();
-                const title = (page.title || '').toLowerCase();
-                const content = (page.content || '').toLowerCase();
-                const idx = content.indexOf(query);
-                if (pageName.includes(query) || title.includes(query) || idx !== -1) {
-                    let snippet = page.title || page.name;
-                    if (idx !== -1) {
-                        const start = Math.max(0, idx - 45);
-                        const end = Math.min((page.content || '').length, idx + query.length + 65);
-                        snippet = `...${(page.content || '').slice(start, end)}...`;
-                    }
-                    matches.push({ pageId: page.id, pageName: page.name, snippet });
-                }
-            });
-
-            resultsBox.classList.add('visible');
-            if (matches.length === 0) {
-                resultsBox.innerHTML = `<div style="color: var(--text-muted); font-size: 0.9rem;">لا توجد نتائج مطابقة لكلمة "${query}".</div>`;
-                return;
-            }
-
-            resultsBox.innerHTML = matches.map(m => `
-                <div class="search-result-item" onclick="selectArticleSubpage(${m.pageId})">
-                    <div style="color: var(--primary); font-weight: 800; font-size: 0.9rem; margin-bottom: 4px;">
-                        <i class="fa-solid fa-file-lines"></i> ${m.pageName}
-                    </div>
-                    <div style="color: var(--text-muted); font-size: 0.88rem;">${m.snippet}</div>
-                </div>
-            `).join('');
-        }
-
-        function renderSubpagesTabs() {
-            const tabsContainer = document.getElementById('subpagesTabs');
-            tabsContainer.innerHTML = '';
-            articlePagesData.forEach((page, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `subpage-tab-btn ${page.id === activeSubpageId ? 'active' : ''}`;
-                btn.innerHTML = `<i class="fa-solid fa-file-lines"></i><span>${page.name || `صفحة ${idx + 1}`}</span>`;
-                btn.onclick = () => selectArticleSubpage(page.id);
-                tabsContainer.appendChild(btn);
-            });
-        }
-
-        function selectArticleSubpage(pageId) {
-            activeSubpageId = pageId;
-            const idx = articlePagesData.findIndex(p => p.id === pageId);
-            const page = articlePagesData[idx] || articlePagesData[0];
-
-            renderSubpagesTabs();
-
-            document.getElementById('activeSubpageTabTitle').innerText = page.name;
-            document.getElementById('activeSubpageIndexLabel').innerText = `(${idx + 1} من 5)`;
-            document.getElementById('displayLongArticleTitle').innerText = page.title || page.name;
-            document.getElementById('displayLastUpdated').innerHTML = `
-                <i class="fa-regular fa-calendar-check"></i>
-                <span>${page.updatedAt ? `آخر تحديث: ${page.updatedAt}` : 'آخر تحديث: لم يتم التعديل بعد'}</span>
-            `;
-
-            renderArticleBodyAndToc(page.content || '');
-
-            document.getElementById('longArticleTitleInput').value = page.title || '';
-            document.getElementById('longArticleTextarea').value = page.content || '';
-
-            const stats = countWordsAndChars(page.content || '');
-            document.getElementById('wordCountText').innerText = `${stats.words.toLocaleString()} كلمة`;
-            document.getElementById('charCountText').innerText = `${stats.chars.toLocaleString()} حرف`;
-            document.getElementById('readTimeText').innerText = `${stats.readMinutes.toLocaleString()} دقيقة قراءة`;
-
-            const bodyEl = document.getElementById('displayLongArticleContent');
-            if (bodyEl) bodyEl.scrollTop = 0;
-            updateReadingProgress();
+        function renderBlankArticlePage() {
+            const reader = document.getElementById('blankArticleReader');
+            const textarea = document.getElementById('blankArticleTextarea');
+            if (reader) reader.textContent = blankArticleContent || "";
+            if (textarea) textarea.value = blankArticleContent || "";
+            updateBlankArticleCounter(blankArticleContent || "");
         }
 
         function openArticlesPage() {
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('profileView').style.display = 'none';
-            document.getElementById('subpagePhotosView').style.display = 'none';
             document.getElementById('articlesPageView').style.display = 'block';
-            document.getElementById('readingProgressWrap').style.display = 'block';
+            document.getElementById('homeNavBtn').classList.remove('active');
             document.getElementById('articlesNavBtn').classList.add('active');
             currentMemberId = null;
-            selectArticleSubpage(activeSubpageId);
+            renderBlankArticlePage();
             updateAdminUI();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function openSubpagePhotosPage() {
-            const page = articlePagesData.find(p => p.id === activeSubpageId) || articlePagesData[0];
-            document.getElementById('articlesPageView').style.display = 'none';
-            document.getElementById('readingProgressWrap').style.display = 'none';
-            document.getElementById('photosPageSubpageName').innerText = page.name;
-            document.getElementById('subpagePhotosView').style.display = 'block';
-            renderSubpagePhotosGallery();
-            updateAdminUI();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function backToArticlesFromPhotos() {
-            document.getElementById('subpagePhotosView').style.display = 'none';
-            openArticlesPage();
-        }
-
-        function renderSubpagePhotosGallery() {
-            const page = articlePagesData.find(p => p.id === activeSubpageId) || articlePagesData[0];
-            const gallery = document.getElementById('subpagePhotosGallery');
-            const photos = Array.isArray(page.photos) ? page.photos : [];
-
-            if (photos.length === 0) {
-                gallery.innerHTML = `
-                    <div class="empty-photos-state">
-                        <i class="fa-regular fa-image" style="font-size: 2.2rem; opacity: 0.65;"></i>
-                        <span>صفحة صور فارغة حالياً</span>
-                    </div>
-                `;
-                return;
-            }
-
-            gallery.innerHTML = photos.map((src, idx) => `
-                <div class="photo-card-item">
-                    <img src="${src}" alt="" onclick="openPhotoLightbox('${src.replace(/'/g, "\\'")}')">
-                    <button type="button" class="photo-delete-btn ${isAdminLoggedIn ? 'authorized' : ''}" title="حذف الصورة" onclick="deleteSubpagePhoto(${idx})">
-                        <i class="fa-solid fa-trash-can"></i>
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        async function handleSubpagePhotosUpload(event) {
+        async function saveBlankArticle() {
             if (!isAdminLoggedIn) {
                 showToast("هذه الميزة متاحة للأدمن فقط!");
                 return;
             }
-            const files = Array.from(event.target.files || []);
-            if (files.length === 0) return;
-
-            const page = articlePagesData.find(p => p.id === activeSubpageId);
-            if (!page) return;
-            if (!Array.isArray(page.photos)) page.photos = [];
-
-            const readFileAsDataUrl = (file) => new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => resolve(e.target.result);
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-
-            try {
-                const loadedImages = await Promise.all(files.map(readFileAsDataUrl));
-                page.photos.push(...loadedImages);
-                page.updatedAt = getFormattedTimestamp();
-                localStorage.setItem('codecraft_article_pages_5', JSON.stringify(articlePagesData));
-                renderSubpagePhotosGallery();
-                event.target.value = '';
-                showToast("تم رفع الصور وجاري المزامنة...");
-                await saveArticleToSupabase(`ARTICLE_SUBPAGE_5 | ${page.id}`, JSON.stringify(page));
-            } catch (err) {
-                showToast("حدث خطأ أثناء قراءة الصورة من الجهاز.");
-            }
-        }
-
-        async function deleteSubpagePhoto(photoIndex) {
-            if (!isAdminLoggedIn) {
-                showToast("هذه الميزة متاحة للأدمن فقط!");
-                return;
-            }
-            const page = articlePagesData.find(p => p.id === activeSubpageId);
-            if (!page || !Array.isArray(page.photos)) return;
-            if (!confirm("هل تريد حذف هذه الصورة؟")) return;
-
-            page.photos.splice(photoIndex, 1);
-            page.updatedAt = getFormattedTimestamp();
-            localStorage.setItem('codecraft_article_pages_5', JSON.stringify(articlePagesData));
-            renderSubpagePhotosGallery();
-            showToast("تم حذف الصورة وجاري المزامنة...");
-            await saveArticleToSupabase(`ARTICLE_SUBPAGE_5 | ${page.id}`, JSON.stringify(page));
-        }
-
-        function openPhotoLightbox(src) {
-            document.getElementById('lightboxImgSrc').src = src;
-            document.getElementById('photoLightboxModal').style.display = 'flex';
-        }
-
-        function closePhotoLightbox() {
-            document.getElementById('photoLightboxModal').style.display = 'none';
-        }
-
-        function openRenameSubpageModal() {
-            if (!isAdminLoggedIn) {
-                showToast("هذه الميزة متاحة للأدمن فقط!");
-                return;
-            }
-            const page = articlePagesData.find(p => p.id === activeSubpageId);
-            document.getElementById('renameSubpageInput').value = page ? page.name : '';
-            document.getElementById('renameSubpageModal').style.display = 'flex';
-            setTimeout(() => document.getElementById('renameSubpageInput').focus(), 100);
-        }
-
-        function closeRenameSubpageModal() {
-            document.getElementById('renameSubpageModal').style.display = 'none';
-        }
-
-        async function saveSubpageName() {
-            if (!isAdminLoggedIn) return;
-            const newName = document.getElementById('renameSubpageInput').value.trim();
-            if (!newName) {
-                showToast("اكتب اسماً صحيحاً للصفحة!");
-                return;
-            }
-            const page = articlePagesData.find(p => p.id === activeSubpageId);
-            if (!page) return;
-
-            page.name = newName;
-            page.updatedAt = getFormattedTimestamp();
-            localStorage.setItem('codecraft_article_pages_5', JSON.stringify(articlePagesData));
-            selectArticleSubpage(activeSubpageId);
-            closeRenameSubpageModal();
-            showToast("تم تعديل اسم الصفحة وجاري المزامنة...");
-            await saveArticleToSupabase(`ARTICLE_SUBPAGE_5 | ${page.id}`, JSON.stringify(page));
-        }
-
-        async function saveLongSubpageArticle() {
-            if (!isAdminLoggedIn) {
-                showToast("هذه الميزة متاحة للأدمن فقط!");
-                return;
-            }
-            const page = articlePagesData.find(p => p.id === activeSubpageId);
-            if (!page) return;
-
-            const newTitle = document.getElementById('longArticleTitleInput').value.trim() || page.name;
-            const newContent = document.getElementById('longArticleTextarea').value;
-
-            page.title = newTitle;
-            page.content = newContent;
-            page.updatedAt = getFormattedTimestamp();
-
-            localStorage.setItem('codecraft_article_pages_5', JSON.stringify(articlePagesData));
-            selectArticleSubpage(activeSubpageId);
-            showToast("تم حفظ المقال الطويل وجاري المزامنة مع السحابة...");
-            await saveArticleToSupabase(`ARTICLE_SUBPAGE_5 | ${page.id}`, JSON.stringify(page));
+            const textarea = document.getElementById('blankArticleTextarea');
+            blankArticleContent = textarea ? textarea.value : "";
+            localStorage.setItem('codecraft_blank_article_5000', blankArticleContent);
+            renderBlankArticlePage();
+            showToast("تم حفظ المقال ومزامنته مع السحابة...");
+            await saveArticleToSupabase("BLANK_ARTICLE_5000", blankArticleContent);
         }
 
         const permanentTeamData = [
             {
                 id: 1, name: "محمد شعبان", role: "مطور برمجيات شامل (Full-Stack)",
-                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Shaaban&backgroundColor=0f172a",
-                themeColor: "#00f2fe",
+                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Shaaban&backgroundColor=0c1b29",
+                themeColor: "#00e5ff",
                 skills: [{ name: "جافاسكريبت / رياكت", level: 95 }, { name: "نود.إي إس", level: 90 }],
                 article: { title: "مستقبل هندسة البرمجيات في 2026", text: "أهمية أدوات الذكاء الاصطناعي في هندسة الويب." }
             },
             {
                 id: 2, name: "أدهم أحمد", role: "مهندس نظم وأمن سيبراني",
-                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Adham&backgroundColor=0f172a",
+                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Adham&backgroundColor=0c1b29",
                 themeColor: "#10b981",
                 skills: [{ name: "أمن الشبكات", level: 92 }, { name: "بايثون", level: 88 }],
                 article: { title: "أهمية تأمين الأنظمة", text: "دليل مبسط لحماية الخوادم والبيانات." }
             },
             {
                 id: 3, name: "محمد عادل", role: "مطور تطبيقات الهواتف",
-                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Adel&backgroundColor=0f172a",
+                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Adel&backgroundColor=0c1b29",
                 themeColor: "#f59e0b",
                 skills: [{ name: "فلاتر ودارت", level: 93 }, { name: "UI/UX الجوال", level: 87 }],
                 article: { title: "تطوير تطبيقات الجوال", text: "مقارنة بين التقنيات المختلفة." }
             },
             {
                 id: 4, name: "شهاب إبراهيم", role: "مطور واجهات وتجربة المستخدم",
-                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Shehab&backgroundColor=0f172a",
+                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Shehab&backgroundColor=0c1b29",
                 themeColor: "#ec4899",
                 skills: [{ name: "Figma & UI", level: 94 }, { name: "CSS Animations", level: 88 }],
                 article: { title: "تجربة المستخدم الناجحة", text: "كيف تجذب المستخدم بتصميم مريح." }
             },
             {
                 id: 5, name: "محمد عبد الصبور", role: "مطور واجهات أمامية",
-                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Sabour&backgroundColor=0f172a",
+                img: "https://api.dicebear.com/9.x/avataaars/svg?seed=Sabour&backgroundColor=0c1b29",
                 themeColor: "#8b5cf6",
                 skills: [{ name: "HTML/CSS", level: 98 }, { name: "Tailwind CSS", level: 90 }],
                 article: { title: "تصميم واجهات عصرية", text: "أفضل ممارسات الويب التفاعلي." }
@@ -1879,7 +2039,7 @@
             document.getElementById('supportAgentName').innerText = supportData.name;
             const encodedMsg = encodeURIComponent("مرحباً، أريد الاستفسار عن منصة CodeCraft");
             document.getElementById('supportWhatsappLink').href = `https://wa.me/${supportData.phone}?text=${encodedMsg}`;
-            document.getElementById('supportAvatarImg').src = `https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(supportData.name)}&backgroundColor=0f172a`;
+            document.getElementById('supportAvatarImg').src = `https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(supportData.name)}&backgroundColor=0c1b29`;
         }
 
         function renderCustomButtons() {
@@ -1909,6 +2069,14 @@
 
         let currentAngle = 0, isDragging = false, startX = 0, autoSpinTimer = null;
 
+        function getCarouselRadius(total) {
+            const isMobile = window.innerWidth <= 600;
+            if (isMobile) {
+                return total <= 3 ? 125 : 175;
+            }
+            return total <= 4 ? 225 : 295;
+        }
+
         function renderTeamCarousel(dataToRender = teamData) {
             const grid = document.getElementById('teamGrid');
             grid.innerHTML = '';
@@ -1917,22 +2085,29 @@
                 grid.innerHTML = `<div style="color: var(--text-muted); text-align: center; width: 250px;">لا توجد أعضاء.</div>`;
                 return;
             }
-            const radius = total <= 4 ? 240 : 310;
+            const radius = getCarouselRadius(total);
             dataToRender.forEach((member, index) => {
                 const angle = (index / total) * 360;
                 const card = document.createElement('div');
                 card.className = 'team-card';
                 card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
                 card.onclick = () => { if (!hasDragged) showProfile(member.id); };
+                const shortRole = member.role.includes('مطور') ? 'مطور' : member.role.split(' ')[0];
                 card.innerHTML = `
                     <div class="avatar-container"><img src="${member.img}" alt="${member.name}"></div>
                     <h3>${member.name}</h3>
-                    <span>${member.role.split(' ')[0]}</span>
+                    <span>${shortRole}</span>
                 `;
                 grid.appendChild(card);
             });
             updateCarouselTransform();
         }
+
+        window.addEventListener('resize', () => {
+            if (document.getElementById('homeView').style.display !== 'none') {
+                filterTeamMembers();
+            }
+        });
 
         function updateCarouselTransform() {
             const grid = document.getElementById('teamGrid');
@@ -1959,11 +2134,43 @@
         });
         window.addEventListener('touchend', () => { if (isDragging) { isDragging = false; startAutoSpin(); } });
 
+        let frontPauseUntil = 0;
+        let lastPausedCardIndex = null;
+
         function startAutoSpin() {
             if (autoSpinTimer) clearInterval(autoSpinTimer);
             autoSpinTimer = setInterval(() => {
                 if (!isDragging && document.getElementById('homeView').style.display !== 'none') {
-                    currentAngle -= 0.4; updateCarouselTransform();
+                    const cards = document.querySelectorAll('#teamGrid .team-card');
+                    const total = cards.length;
+                    const now = Date.now();
+
+                    if (total > 0) {
+                        const step = 360 / total;
+                        const normalized = (((-currentAngle) % 360) + 360) % 360;
+                        const closestIndex = Math.round(normalized / step) % total;
+                        const targetAngle = -(closestIndex * step);
+                        const angleDiff = Math.abs((((currentAngle - targetAngle + 180) % 360) + 360) % 360 - 180);
+
+                        if (now < frontPauseUntil) {
+                            return;
+                        }
+
+                        if (angleDiff < 0.45 && lastPausedCardIndex !== closestIndex) {
+                            currentAngle = targetAngle;
+                            updateCarouselTransform();
+                            lastPausedCardIndex = closestIndex;
+                            frontPauseUntil = now + 4000;
+                            return;
+                        }
+
+                        if (angleDiff > 8 && lastPausedCardIndex === closestIndex) {
+                            lastPausedCardIndex = null;
+                        }
+                    }
+
+                    currentAngle -= 0.35;
+                    updateCarouselTransform();
                 }
             }, 30);
         }
@@ -1984,7 +2191,7 @@
             document.getElementById('pName').innerText = member.name;
             document.getElementById('pRole').innerText = member.role;
 
-            const mColor = member.themeColor || '#00f2fe';
+            const mColor = member.themeColor || '#00e5ff';
             document.getElementById('profileView').style.borderColor = mColor;
             document.getElementById('pImg').style.borderColor = mColor;
             
@@ -2004,14 +2211,17 @@
 
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('articlesPageView').style.display = 'none';
-            document.getElementById('subpagePhotosView').style.display = 'none';
-            document.getElementById('readingProgressWrap').style.display = 'none';
+            document.getElementById('homeNavBtn').classList.remove('active');
             document.getElementById('articlesNavBtn').classList.remove('active');
             document.getElementById('profileView').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         async function setProfileTheme(color) {
+            if (!isAdminLoggedIn) {
+                showToast("تعديل لون البروفايل متاح للأدمن فقط!");
+                return;
+            }
             const member = teamData.find(m => m.id === currentMemberId);
             if (!member) return;
             member.themeColor = color;
@@ -2022,108 +2232,81 @@
         }
 
         function goHome() {
-            if (isFocusReadingMode) {
-                toggleFocusReadingMode();
-            }
             document.getElementById('profileView').style.display = 'none';
             document.getElementById('articlesPageView').style.display = 'none';
-            document.getElementById('subpagePhotosView').style.display = 'none';
-            document.getElementById('readingProgressWrap').style.display = 'none';
             document.getElementById('articlesNavBtn').classList.remove('active');
+            document.getElementById('homeNavBtn').classList.add('active');
             document.getElementById('homeView').style.display = 'block';
             currentMemberId = null;
         }
 
         function updateAdminUI() {
-            const btn = document.getElementById('adminTriggerBtn');
-            const txt = document.getElementById('adminTriggerText');
-            const icon = btn.querySelector('i');
+            const gearWrap = document.getElementById('settingsGearWrap');
             const addMemberBtn = document.getElementById('addMemberBtn');
             const topicBtn = document.getElementById('topicBtn');
             const uploadImgBtn = document.getElementById('uploadImgBtn');
             const deleteMemberBtn = document.getElementById('deleteMemberBtn');
-            const addCustomBtn = document.getElementById('addCustomBtn');
-            const editSupportBtn = document.getElementById('editSupportBtn');
-            const resetSiteBtn = document.getElementById('resetSiteBtn');
-            const themeSettingsBtn = document.getElementById('themeSettingsBtn');
-            const changePassBtn = document.getElementById('changePassBtn');
-            const renameSubpageBtn = document.getElementById('renameSubpageBtn');
-            const longArticleEditorBox = document.getElementById('longArticleEditorBox');
-            const adminPhotoUploaderBox = document.getElementById('adminPhotoUploaderBox');
+            const blankArticleEditor = document.getElementById('blankArticleEditor');
             const footer = document.getElementById('siteFooter');
+            const guestReturnLoginBtn = document.getElementById('guestReturnLoginBtn');
 
+            const adminOnlyMenuItems = [
+                document.getElementById('gearEditWelcomeBtn'),
+                document.getElementById('gearThemeSettingsBtn'),
+                document.getElementById('gearAddCustomBtn'),
+                document.getElementById('gearEditSupportBtn'),
+                document.getElementById('gearChangePassBtn'),
+                document.getElementById('gearResetSiteBtn')
+            ];
+
+            const modeChip = document.getElementById('sessionModeChip');
             if (isAdminLoggedIn) {
-                btn.className = "admin-login-trigger logged-in";
-                icon.className = "fa-solid fa-lock-open";
-                txt.innerText = "أدمن (متصل)";
+                if (modeChip) {
+                    modeChip.className = 'session-mode-chip admin';
+                    modeChip.innerHTML = '<i class="fa-solid fa-shield-check"></i> وضع الأدمن';
+                }
+                if (gearWrap) gearWrap.classList.add('authorized');
                 footer.classList.add('admin-mode-active');
+                adminOnlyMenuItems.forEach(el => { if (el) el.classList.add('authorized'); });
                 if (addMemberBtn) addMemberBtn.classList.add('authorized');
                 if (topicBtn) topicBtn.classList.add('authorized');
                 if (uploadImgBtn) uploadImgBtn.classList.add('authorized');
                 if (deleteMemberBtn) deleteMemberBtn.classList.add('authorized');
-                if (addCustomBtn) addCustomBtn.classList.add('authorized');
-                if (editSupportBtn) editSupportBtn.classList.add('authorized');
-                if (resetSiteBtn) resetSiteBtn.classList.add('authorized');
-                if (themeSettingsBtn) themeSettingsBtn.classList.add('authorized');
-                if (changePassBtn) changePassBtn.classList.add('authorized');
-                if (renameSubpageBtn) renameSubpageBtn.classList.add('authorized');
-                if (longArticleEditorBox) longArticleEditorBox.classList.add('authorized');
-                if (adminPhotoUploaderBox) adminPhotoUploaderBox.classList.add('authorized');
+                if (blankArticleEditor) blankArticleEditor.classList.add('authorized');
+                if (guestReturnLoginBtn) guestReturnLoginBtn.classList.remove('visible');
             } else {
-                btn.className = "admin-login-trigger";
-                icon.className = "fa-solid fa-lock";
-                txt.innerText = "دخول الآدمن";
+                closeGearMenu();
+                if (modeChip) {
+                    modeChip.className = 'session-mode-chip';
+                    modeChip.innerHTML = '<i class="fa-solid fa-eye"></i> وضع الزائر';
+                }
+                if (gearWrap) gearWrap.classList.remove('authorized');
                 footer.classList.remove('admin-mode-active');
+                adminOnlyMenuItems.forEach(el => { if (el) el.classList.remove('authorized'); });
                 if (addMemberBtn) addMemberBtn.classList.remove('authorized');
                 if (topicBtn) topicBtn.classList.remove('authorized');
                 if (uploadImgBtn) uploadImgBtn.classList.remove('authorized');
                 if (deleteMemberBtn) deleteMemberBtn.classList.remove('authorized');
-                if (addCustomBtn) addCustomBtn.classList.remove('authorized');
-                if (editSupportBtn) editSupportBtn.classList.remove('authorized');
-                if (resetSiteBtn) resetSiteBtn.classList.remove('authorized');
-                if (themeSettingsBtn) themeSettingsBtn.classList.remove('authorized');
-                if (changePassBtn) changePassBtn.classList.remove('authorized');
-                if (renameSubpageBtn) renameSubpageBtn.classList.remove('authorized');
-                if (longArticleEditorBox) longArticleEditorBox.classList.remove('authorized');
-                if (adminPhotoUploaderBox) adminPhotoUploaderBox.classList.remove('authorized');
-            }
-
-            if (document.getElementById('subpagePhotosView').style.display === 'block') {
-                renderSubpagePhotosGallery();
+                if (blankArticleEditor) blankArticleEditor.classList.remove('authorized');
+                if (guestReturnLoginBtn) guestReturnLoginBtn.classList.add('visible');
             }
         }
-
-        function openAdminModal() {
-            const modal = document.getElementById('adminModal');
-            const loginBox = document.getElementById('loginModalContent');
-            const logoutBox = document.getElementById('logoutModalContent');
-            if (isAdminLoggedIn) { loginBox.style.display = 'none'; logoutBox.style.display = 'block'; }
-            else { logoutBox.style.display = 'none'; loginBox.style.display = 'block'; document.getElementById('adminPassInput').value = ''; document.getElementById('adminErrorMsg').innerText = ''; }
-            modal.style.display = 'flex';
-        }
-
-        function closeAdminModal() { document.getElementById('adminModal').style.display = 'none'; }
 
         function getStoredAdminPassword() {
-            return localStorage.getItem('codecraft_admin_pass') || "752321";
-        }
-
-        function verifyAdminPassword() {
-            const pass = document.getElementById('adminPassInput').value;
-            if (pass === getStoredAdminPassword()) {
-                isAdminLoggedIn = true; localStorage.setItem('codecraft_admin', 'true');
-                updateAdminUI(); closeAdminModal(); showToast("تم تسجيل الدخول كآدمن!");
-            } else {
-                document.getElementById('adminErrorMsg').innerText = "كلمة السر غير صحيحة!";
-            }
+            return localStorage.getItem('codecraft_admin_pass') || _kDef;
         }
 
         function confirmAdminLogout() {
-            isAdminLoggedIn = false; localStorage.removeItem('codecraft_admin');
-            updateAdminUI(); closeAdminModal(); showToast("تم تسجيل الخروج.");
+            isAdminLoggedIn = false;
+            isGuestMode = true;
+            localStorage.removeItem('codecraft_admin');
+            localStorage.setItem('codecraft_guest_mode', 'true');
+            updateAdminUI();
+            showToast("تم تسجيل الخروج من وضع الأدمن.");
         }
 
         function openChangePasswordModal() {
+            if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
             document.getElementById('oldPassInput').value = '';
             document.getElementById('newPassInput').value = '';
             document.getElementById('confirmPassInput').value = '';
@@ -2135,6 +2318,7 @@
         }
 
         function saveNewAdminPassword() {
+            if (!isAdminLoggedIn) return;
             const oldPass = document.getElementById('oldPassInput').value;
             const newPass = document.getElementById('newPassInput').value;
             const confirmPass = document.getElementById('confirmPassInput').value;
@@ -2155,16 +2339,18 @@
 
             localStorage.setItem('codecraft_admin_pass', newPass);
             closeChangePasswordModal();
-            showToast("تم تغيير كلمة مرور الآدمن بنجاح! 🔐");
+            showToast("تم تغيير كلمة مرور الأدمن بنجاح!");
         }
 
         function openThemeModal() {
+            if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
             document.getElementById('primaryColorPicker').value = siteTheme.primary;
             document.getElementById('themeModal').style.display = 'flex';
         }
         function closeThemeModal() { document.getElementById('themeModal').style.display = 'none'; }
 
         function saveThemeSettings() {
+            if (!isAdminLoggedIn) return;
             const primary = document.getElementById('primaryColorPicker').value;
             const fileInput = document.getElementById('bgImageFileInput');
             
@@ -2190,9 +2376,13 @@
             }
         }
 
-        function openAddCustomButtonModal() { document.getElementById('addCustomButtonModal').style.display = 'flex'; }
+        function openAddCustomButtonModal() {
+            if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
+            document.getElementById('addCustomButtonModal').style.display = 'flex';
+        }
         function closeAddCustomButtonModal() { document.getElementById('addCustomButtonModal').style.display = 'none'; }
         function saveCustomButton() {
+            if (!isAdminLoggedIn) return;
             const name = document.getElementById('customBtnName').value.trim();
             const url = document.getElementById('customBtnUrl').value.trim();
             if (!name || !url) { showToast("أدخل الاسم والرابط."); return; }
@@ -2201,6 +2391,7 @@
             renderCustomButtons(); closeAddCustomButtonModal(); showToast("تم إضافة الزر!");
         }
         function deleteCustomButton(index) {
+            if (!isAdminLoggedIn) return;
             if (confirm("حذف هذا الزر؟")) {
                 customButtons.splice(index, 1);
                 localStorage.setItem('codecraft_custom_buttons', JSON.stringify(customButtons));
@@ -2209,6 +2400,7 @@
         }
 
         function confirmResetSite() {
+            if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
             if (confirm("إعادة ضبط الموقع بالكامل وإلغاء كافة التعديلات؟")) {
                 localStorage.clear();
                 location.reload();
@@ -2218,12 +2410,14 @@
         function openSupportModal() { document.getElementById('supportModal').style.display = 'flex'; }
         function closeSupportModal() { document.getElementById('supportModal').style.display = 'none'; }
         function openEditSupportModal() {
+            if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
             document.getElementById('editSupportNameInput').value = supportData.name;
             document.getElementById('editSupportPhoneInput').value = supportData.phone;
             document.getElementById('editSupportModal').style.display = 'flex';
         }
         function closeEditSupportModal() { document.getElementById('editSupportModal').style.display = 'none'; }
         function saveSupportData() {
+            if (!isAdminLoggedIn) return;
             const name = document.getElementById('editSupportNameInput').value.trim();
             const phone = document.getElementById('editSupportPhoneInput').value.trim();
             if (!name || !phone) return;
@@ -2232,16 +2426,20 @@
             updateSupportUI(); closeEditSupportModal(); showToast("تم تحديث الدعم.");
         }
 
-        function openAddMemberModal() { document.getElementById('addMemberModal').style.display = 'flex'; }
+        function openAddMemberModal() {
+            if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
+            document.getElementById('addMemberModal').style.display = 'flex';
+        }
         function closeAddMemberModal() { document.getElementById('addMemberModal').style.display = 'none'; }
         async function saveNewMember() {
+            if (!isAdminLoggedIn) return;
             const name = document.getElementById('newMemberName').value.trim();
             const role = document.getElementById('newMemberRole').value.trim();
             let img = document.getElementById('newMemberImg').value.trim();
             if (!name || !role) { showToast("أدخل البيانات الأساسية."); return; }
             if (!img) img = `https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(name)}`;
             const newMember = {
-                id: Date.now(), name, role, img, themeColor: "#00f2fe",
+                id: Date.now(), name, role, img, themeColor: "#00e5ff",
                 skills: [{ name: "تطوير الويب", level: 90 }],
                 article: { title: `مرحباً بك مع ${name}`, text: "مقال افتتاحي للعضو الجديد." }
             };
@@ -2252,7 +2450,7 @@
         }
 
         function confirmDeleteMember() {
-            if (!currentMemberId) return;
+            if (!isAdminLoggedIn || !currentMemberId) return;
             const member = teamData.find(m => m.id === currentMemberId);
             const protectedNames = ["محمد شعبان", "أدهم أحمد", "محمد عادل", "شهاب إبراهيم", "محمد عبد الصبور"];
             if (protectedNames.includes(member.name)) { alert("لا يمكن حذف الأعضاء الأساسيين!"); return; }
@@ -2264,6 +2462,7 @@
         }
 
         function handleImageUpload(e) {
+            if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
             const file = e.target.files[0];
             if (!file || !currentMemberId) return;
             const reader = new FileReader();
@@ -2282,6 +2481,7 @@
         }
 
         function openTopicPage() {
+            if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
             const member = teamData.find(m => m.id === currentMemberId);
             if (!member) return;
             document.getElementById('editMemberRole').value = member.role;
@@ -2292,6 +2492,7 @@
         function closeTopicPage() { document.getElementById('topicEditorView').style.display = 'none'; }
         
         async function saveTopicData() {
+            if (!isAdminLoggedIn) return;
             const member = teamData.find(m => m.id === currentMemberId);
             if (!member) return;
 
@@ -2313,9 +2514,12 @@
         }
 
         window.onload = function() {
+            initDayNightMode();
+            renderWelcomeScreenData();
+            updateStepperUI(1);
             updateAdminUI();
             renderTeamCarousel();
-            renderSubpagesTabs();
+            renderBlankArticlePage();
             updateSupportUI();
             renderCustomButtons();
             startAutoSpin();
@@ -2323,7 +2527,6 @@
         };
     </script>
 
-    <!-- مكتبة وسيرفر وسكربتات Supabase السحابي الكاملة -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SUPABASE_URL = 'https://qogvaombrlhrvpripswv.supabase.co';
@@ -2334,7 +2537,7 @@
         async function syncProfileMetaToSupabase(member) {
             const metaPayload = JSON.stringify({
                 img: member.img,
-                themeColor: member.themeColor || '#00f2fe',
+                themeColor: member.themeColor || '#00e5ff',
                 role: member.role
             });
             await saveArticleToSupabase(`PROFILE_META | ${member.name}`, metaPayload);
@@ -2371,7 +2574,17 @@
                 data.forEach(row => {
                     if (!row.title) return;
 
-                    if (row.title === 'SITE_THEME') {
+                    if (row.title === 'BUTTONS_THEME') {
+                        try {
+                            const parsedBtnTheme = JSON.parse(row.content);
+                            if (parsedBtnTheme && parsedBtnTheme.color) {
+                                buttonTheme = parsedBtnTheme;
+                                localStorage.setItem('codecraft_buttons_theme', JSON.stringify(buttonTheme));
+                                applyButtonsTheme();
+                            }
+                        } catch (e) {}
+                    }
+                    else if (row.title === 'SITE_THEME') {
                         try {
                             const parsedTheme = JSON.parse(row.content);
                             siteTheme = parsedTheme;
@@ -2379,21 +2592,19 @@
                             applySiteTheme();
                         } catch (e) {}
                     }
-                    else if (row.title.startsWith('ARTICLE_SUBPAGE_5 | ')) {
+                    else if (row.title === 'WELCOME_SCREEN_DATA') {
                         try {
-                            const parsedPage = JSON.parse(row.content);
-                            const idx = articlePagesData.findIndex(p => p.id === Number(parsedPage.id));
-                            if (idx !== -1) {
-                                articlePagesData[idx] = {
-                                    ...articlePagesData[idx],
-                                    name: parsedPage.name || articlePagesData[idx].name,
-                                    title: parsedPage.title || articlePagesData[idx].title,
-                                    content: typeof parsedPage.content === 'string' ? parsedPage.content : articlePagesData[idx].content,
-                                    updatedAt: parsedPage.updatedAt || articlePagesData[idx].updatedAt || "",
-                                    photos: Array.isArray(parsedPage.photos) ? parsedPage.photos : (articlePagesData[idx].photos || [])
-                                };
+                            const parsedWelcome = JSON.parse(row.content);
+                            if (parsedWelcome && (parsedWelcome.title || parsedWelcome.body)) {
+                                welcomeScreenData = parsedWelcome;
+                                localStorage.setItem('codecraft_welcome_data', JSON.stringify(welcomeScreenData));
+                                renderWelcomeScreenData();
                             }
                         } catch (e) {}
+                    }
+                    else if (row.title === 'BLANK_ARTICLE_5000') {
+                        blankArticleContent = typeof row.content === 'string' ? row.content : "";
+                        localStorage.setItem('codecraft_blank_article_5000', blankArticleContent);
                     }
                     else if (row.title.startsWith('PROFILE_META | ')) {
                         const memberName = row.title.replace('PROFILE_META | ', '').trim();
@@ -2407,11 +2618,10 @@
                             } catch (e) {}
                         }
                     }
-                    else if (row.title.includes('|')) {
-                        const parts = row.title.split('|');
+                    else if (row.title.includes(' | ')) {
+                        const parts = row.title.split(' | ');
                         const memberName = parts[0].trim();
-                        const articleTitle = parts.slice(1).join('|').trim();
-
+                        const articleTitle = parts.slice(1).join(' | ').trim();
                         const member = teamData.find(m => m.name.trim() === memberName);
                         if (member) {
                             member.article.title = articleTitle;
@@ -2421,17 +2631,12 @@
                 });
 
                 localStorage.setItem('codecraft_team_data', JSON.stringify(teamData));
-                localStorage.setItem('codecraft_article_pages_5', JSON.stringify(articlePagesData));
                 renderTeamCarousel();
-                renderSubpagesTabs();
-                if (document.getElementById('articlesPageView').style.display === 'block') {
-                    selectArticleSubpage(activeSubpageId);
+                renderBlankArticlePage();
+                if (currentMemberId) {
+                    showProfile(currentMemberId);
                 }
-                if (document.getElementById('subpagePhotosView').style.display === 'block') {
-                    renderSubpagePhotosGallery();
-                }
-                if (currentMemberId) showProfile(currentMemberId);
-                console.log('✅ تم تحديث كافة الصور والألوان والثيم والمقالات والصفحات الـ 5 من السحابة!');
+                console.log("3. تمت مزامنة جميع البيانات من السحابة بنجاح!");
             }
         }
     </script>
