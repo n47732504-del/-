@@ -433,20 +433,182 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .blank-articles-canvas {
-            min-height: 520px;
+        /* تنسيقات نظام الـ 5 صفحات في صفحة المقالات */
+        .articles-pages-tabs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .articles-tabs-list {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .article-page-tab-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s ease;
+        }
+        .article-page-tab-btn:hover {
+            border-color: var(--primary);
+        }
+        .article-page-tab-btn.active {
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border-color: var(--btn-color);
+        }
+
+        .rename-page-btn {
+            display: none;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--primary);
+            padding: 7px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 800;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s ease;
+        }
+        .rename-page-btn.authorized {
+            display: inline-flex;
+        }
+        .rename-page-btn:hover {
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border-color: var(--btn-color);
+        }
+
+        .articles-split-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .article-section-block {
             background: var(--surface-2);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
-            padding: 22px;
+            padding: 20px;
+        }
+
+        .article-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .article-section-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .blank-articles-canvas {
+            min-height: 220px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 20px;
         }
 
         .blank-article-reader {
             color: var(--text-main);
             font-size: 1rem;
-            line-height: 1.9;
+            line-height: 1.95;
             white-space: pre-wrap;
             word-break: break-word;
+            min-height: 60px;
+        }
+        .blank-article-reader:empty::before {
+            content: "لا يوجد محتوى مكتوب في هذه الصفحة حتى الآن.";
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .article-images-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .article-images-gallery:empty {
+            display: none;
+        }
+
+        .article-image-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background: var(--card-bg);
+        }
+        .article-image-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+        .remove-article-img-btn {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--danger);
+            color: #ffffff;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+        .remove-article-img-btn.authorized {
+            display: flex;
+        }
+
+        .sources-reader-box {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.85;
+            white-space: pre-wrap;
+            word-break: break-word;
+            min-height: 40px;
+        }
+        .sources-reader-box:empty::before {
+            content: "لم يتم إضافة مصادر لهذه الصفحة بعد.";
+            color: var(--text-muted);
+            font-size: 0.88rem;
         }
 
         .blank-article-editor {
@@ -461,7 +623,7 @@
 
         .blank-article-textarea {
             width: 100%;
-            min-height: 460px;
+            min-height: 360px;
             background: var(--card-bg);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
@@ -477,6 +639,52 @@
             border-color: var(--primary);
         }
 
+        .sources-textarea {
+            width: 100%;
+            min-height: 140px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.94rem;
+            line-height: 1.75;
+            padding: 14px;
+            resize: vertical;
+            outline: none;
+            text-align: right;
+        }
+        .sources-textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .article-editor-actions-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .add-article-img-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+        .add-article-img-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
         .word-counter-badge {
             background: var(--surface-2);
             border: 1px solid var(--border-subtle);
@@ -489,6 +697,10 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+        }
+        .word-counter-badge.limit-exceeded {
+            border-color: var(--danger);
+            color: var(--danger);
         }
 
         .save-topic-btn {
@@ -1149,8 +1361,9 @@
             .team-card h3 { font-size: 0.84rem; }
             .floor-glow { width: 220px; height: 220px; bottom: 2px; }
             .profile-view, .articles-page-view { padding: 14px 10px; border-radius: 14px; }
-            .blank-articles-canvas { padding: 14px; min-height: 380px; }
-            .blank-article-textarea { min-height: 340px; }
+            .blank-articles-canvas { padding: 14px; min-height: 200px; }
+            .blank-article-textarea { min-height: 280px; }
+            .article-section-block { padding: 14px; }
             .onboarding-card { padding: 24px 18px; border-radius: 20px; }
             .onboarding-title { font-size: 1.32rem; }
         }
@@ -1232,6 +1445,7 @@
     </div>
 
     <input type="file" id="fullSiteBgInput" accept="image/*" style="display: none;" onchange="handleFullSiteBgUpload(event)">
+    <input type="file" id="articleImageUploadInput" accept="image/*" multiple style="display: none;" onchange="handleArticleImageUpload(event)">
 
     <div class="ide-bar">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1324,6 +1538,19 @@
         </div>
     </div>
 
+    <div id="renameArticlePageModal" class="modal-overlay" onclick="if(event.target === this) closeRenameArticlePageModal()">
+        <div class="modal-box" style="max-width: 420px;">
+            <div class="modal-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+            <h3>تعديل اسم الصفحة</h3>
+            <p>اكتب الاسم الجديد لصفحة المقال الحالية (للأدمن فقط)</p>
+            <input type="text" id="renameArticlePageInput" class="modal-input" placeholder="اسم الصفحة..." onkeyup="if(event.key === 'Enter') saveRenamedArticlePage()">
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-btn-confirm" onclick="saveRenamedArticlePage()">حفظ الاسم</button>
+                <button type="button" class="modal-btn modal-btn-cancel" onclick="closeRenameArticlePageModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <div id="buttonsColorModal" class="modal-overlay" onclick="if(event.target === this) closeButtonsColorModal()">
         <div class="modal-box">
             <div class="modal-icon" style="color: var(--btn-color); border-color: var(--btn-color);"><i class="fa-solid fa-fill-drip"></i></div>
@@ -1379,8 +1606,8 @@
 
         <div id="articlesPageView" class="articles-page-view">
             <div class="top-actions-bar">
-                <div class="word-counter-badge">
-                    <span id="wordCountText">0 كلمة</span>
+                <div class="word-counter-badge" id="wordCounterBadge">
+                    <span id="wordCountText">0 / 5,000 كلمة</span>
                     <span>|</span>
                     <span id="charCountText">0 حرف</span>
                 </div>
@@ -1389,16 +1616,62 @@
                 </button>
             </div>
 
-            <div class="blank-articles-canvas">
-                <div class="blank-article-reader" id="blankArticleReader"></div>
+            <div class="articles-pages-tabs-bar">
+                <div class="articles-tabs-list" id="articlesPagesTabsList"></div>
+                <button type="button" class="rename-page-btn" id="renameArticlePageBtn" onclick="openRenameArticlePageModal()">
+                    <i class="fa-solid fa-pen"></i>
+                    <span>تعديل اسم الصفحة</span>
+                </button>
+            </div>
 
-                <div class="blank-article-editor" id="blankArticleEditor">
-                    <textarea id="blankArticleTextarea" class="blank-article-textarea" placeholder="اكتب مقالك هنا (يدعم أكثر من 5,000 كلمة)..." oninput="updateBlankArticleCounter()"></textarea>
-                    <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
-                        <button type="button" class="save-topic-btn" onclick="saveBlankArticle()">
-                            <i class="fa-solid fa-check"></i> حفظ المقال
-                        </button>
+            <div class="articles-split-sections">
+                <!-- القسم الأول: المقال (يدعم حتى 5000 كلمة + صور فقط) -->
+                <div class="article-section-block">
+                    <div class="article-section-header">
+                        <div class="article-section-title">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span id="activeArticleSectionTitle">المقال</span>
+                        </div>
                     </div>
+
+                    <div class="blank-article-reader" id="blankArticleReader"></div>
+                    <div class="article-images-gallery" id="articleImagesGallery"></div>
+                </div>
+
+                <!-- القسم الثاني: المصادر -->
+                <div class="article-section-block">
+                    <div class="article-section-header">
+                        <div class="article-section-title">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                            <span>المصادر</span>
+                        </div>
+                    </div>
+
+                    <div class="sources-reader-box" id="articleSourcesReader"></div>
+                </div>
+            </div>
+
+            <!-- محرر الأدمن للصفحة النشطة -->
+            <div class="blank-article-editor" id="blankArticleEditor">
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>محتوى المقال (الحد الأقصى 5,000 كلمة — يقبل الصور فقط بدون فيديو أو ملفات أخرى)</label>
+                    <textarea id="blankArticleTextarea" class="blank-article-textarea" placeholder="اكتب مقالك هنا (حتى 5,000 كلمة)..." oninput="handleArticleTextareaInput()"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>المصادر والمراجع</label>
+                    <textarea id="articleSourcesTextarea" class="sources-textarea" placeholder="اكتب المصادر والمراجع الخاصة بهذه الصفحة هنا..."></textarea>
+                </div>
+
+                <div class="article-editor-actions-bar">
+                    <button type="button" class="add-article-img-btn" onclick="triggerArticleImagePicker()">
+                        <i class="fa-solid fa-image"></i>
+                        <span>إضافة صورة للمقال (صور فقط)</span>
+                    </button>
+
+                    <button type="button" class="save-topic-btn" onclick="saveBlankArticle()">
+                        <i class="fa-solid fa-check"></i> حفظ الصفحة والمصادر
+                    </button>
                 </div>
             </div>
         </div>
@@ -1947,25 +2220,222 @@
             applySiteTheme();
         }
 
-        let blankArticleContent = localStorage.getItem('codecraft_blank_article_5000') || "";
+        /* =====================================================================
+           إدارة الـ 5 صفحات في صفحة المقالات (اسم قابل للتعديل + مقال 5000 كلمة وصور فقط + مصادر)
+           ===================================================================== */
+        const MAX_ARTICLE_WORDS = 5000;
+
+        const defaultArticlesPages = [
+            { id: 0, name: "الصفحة الأولى", article: localStorage.getItem('codecraft_blank_article_5000') || "", sources: "", images: [] },
+            { id: 1, name: "الصفحة الثانية", article: "", sources: "", images: [] },
+            { id: 2, name: "الصفحة الثالثة", article: "", sources: "", images: [] },
+            { id: 3, name: "الصفحة الرابعة", article: "", sources: "", images: [] },
+            { id: 4, name: "الصفحة الخامسة", article: "", sources: "", images: [] }
+        ];
+
+        function loadStoredArticlesPages() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('codecraft_articles_5_pages'));
+                if (Array.isArray(raw) && raw.length === 5) {
+                    return raw.map((p, idx) => ({
+                        id: idx,
+                        name: (p && p.name) ? String(p.name) : defaultArticlesPages[idx].name,
+                        article: (p && typeof p.article === 'string') ? p.article : "",
+                        sources: (p && typeof p.sources === 'string') ? p.sources : "",
+                        images: (p && Array.isArray(p.images)) ? p.images : []
+                    }));
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(defaultArticlesPages));
+        }
+
+        let articlesPagesData = loadStoredArticlesPages();
+        let activeArticlePageIndex = 0;
+
+        function getWordCount(text) {
+            const clean = String(text || '').trim();
+            return clean ? clean.split(/\s+/).length : 0;
+        }
+
+        function enforceWordLimit(text, maxWords) {
+            const str = String(text || '');
+            const matches = str.match(/\S+\s*/g);
+            if (!matches || matches.length <= maxWords) return str;
+            return matches.slice(0, maxWords).join('');
+        }
 
         function updateBlankArticleCounter(sourceText = null) {
+            const activePage = articlesPagesData[activeArticlePageIndex] || articlesPagesData[0];
             const val = sourceText !== null
                 ? sourceText
-                : (document.getElementById('blankArticleTextarea') ? document.getElementById('blankArticleTextarea').value : blankArticleContent);
-            const clean = (val || '').trim();
-            const words = clean ? clean.split(/\s+/).length : 0;
+                : (document.getElementById('blankArticleTextarea') ? document.getElementById('blankArticleTextarea').value : activePage.article);
+            const words = getWordCount(val);
             const chars = (val || '').length;
-            document.getElementById('wordCountText').innerText = `${words.toLocaleString()} كلمة`;
+            const badge = document.getElementById('wordCounterBadge');
+            document.getElementById('wordCountText').innerText = `${words.toLocaleString()} / 5,000 كلمة`;
             document.getElementById('charCountText').innerText = `${chars.toLocaleString()} حرف`;
+            if (badge) {
+                badge.classList.toggle('limit-exceeded', words > MAX_ARTICLE_WORDS);
+            }
+        }
+
+        function handleArticleTextareaInput() {
+            const textarea = document.getElementById('blankArticleTextarea');
+            if (!textarea) return;
+            const words = getWordCount(textarea.value);
+            if (words > MAX_ARTICLE_WORDS) {
+                textarea.value = enforceWordLimit(textarea.value, MAX_ARTICLE_WORDS);
+                showToast("تم الوصول للحد الأقصى للمقال (5,000 كلمة)!");
+            }
+            updateBlankArticleCounter(textarea.value);
+        }
+
+        function renderArticlesPageTabs() {
+            const list = document.getElementById('articlesPagesTabsList');
+            if (!list) return;
+            list.innerHTML = '';
+            articlesPagesData.forEach((page, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'article-page-tab-btn' + (idx === activeArticlePageIndex ? ' active' : '');
+                btn.innerHTML = `<i class="fa-solid fa-file-alt"></i><span>${page.name}</span>`;
+                btn.onclick = () => switchArticlePageTab(idx);
+                list.appendChild(btn);
+            });
+        }
+
+        function renderArticleImagesGallery(images) {
+            const gallery = document.getElementById('articleImagesGallery');
+            if (!gallery) return;
+            gallery.innerHTML = '';
+            (images || []).forEach((imgSrc, imgIdx) => {
+                const card = document.createElement('div');
+                card.className = 'article-image-card';
+
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.alt = 'صورة المقال';
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'remove-article-img-btn' + (isAdminLoggedIn ? ' authorized' : '');
+                delBtn.title = 'حذف الصورة';
+                delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                delBtn.onclick = () => removeArticleImage(imgIdx);
+
+                card.appendChild(img);
+                card.appendChild(delBtn);
+                gallery.appendChild(card);
+            });
         }
 
         function renderBlankArticlePage() {
+            renderArticlesPageTabs();
+            const page = articlesPagesData[activeArticlePageIndex] || articlesPagesData[0];
+
+            const sectionTitle = document.getElementById('activeArticleSectionTitle');
             const reader = document.getElementById('blankArticleReader');
+            const sourcesReader = document.getElementById('articleSourcesReader');
             const textarea = document.getElementById('blankArticleTextarea');
-            if (reader) reader.textContent = blankArticleContent || "";
-            if (textarea) textarea.value = blankArticleContent || "";
-            updateBlankArticleCounter(blankArticleContent || "");
+            const sourcesTextarea = document.getElementById('articleSourcesTextarea');
+
+            if (sectionTitle) sectionTitle.innerText = `المقال — ${page.name}`;
+            if (reader) reader.textContent = page.article || "";
+            if (sourcesReader) sourcesReader.textContent = page.sources || "";
+            if (textarea) textarea.value = page.article || "";
+            if (sourcesTextarea) sourcesTextarea.value = page.sources || "";
+
+            renderArticleImagesGallery(page.images || []);
+            updateBlankArticleCounter(page.article || "");
+        }
+
+        function switchArticlePageTab(index) {
+            if (index < 0 || index >= articlesPagesData.length) return;
+            activeArticlePageIndex = index;
+            renderBlankArticlePage();
+        }
+
+        function openRenameArticlePageModal() {
+            if (!isAdminLoggedIn) {
+                showToast("هذه الميزة متاحة للأدمن فقط!");
+                return;
+            }
+            const page = articlesPagesData[activeArticlePageIndex];
+            const input = document.getElementById('renameArticlePageInput');
+            if (input) input.value = page ? page.name : '';
+            document.getElementById('renameArticlePageModal').style.display = 'flex';
+        }
+
+        function closeRenameArticlePageModal() {
+            document.getElementById('renameArticlePageModal').style.display = 'none';
+        }
+
+        async function saveRenamedArticlePage() {
+            if (!isAdminLoggedIn) return;
+            const input = document.getElementById('renameArticlePageInput');
+            const newName = (input ? input.value : '').trim();
+            if (!newName) {
+                showToast("أدخل اسماً صالحاً للصفحة!");
+                return;
+            }
+            articlesPagesData[activeArticlePageIndex].name = newName;
+            localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
+            renderBlankArticlePage();
+            closeRenameArticlePageModal();
+            showToast("تم تعديل اسم الصفحة ومزامنته مع السحابة!");
+            await saveArticleToSupabase("ARTICLES_5_PAGES", JSON.stringify(articlesPagesData));
+        }
+
+        function triggerArticleImagePicker() {
+            if (!isAdminLoggedIn) {
+                showToast("هذه الميزة متاحة للأدمن فقط!");
+                return;
+            }
+            const input = document.getElementById('articleImageUploadInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handleArticleImageUpload(event) {
+            if (!isAdminLoggedIn) return;
+            const files = Array.from((event.target && event.target.files) || []);
+            if (!files.length) return;
+
+            const nonImage = files.find(f => !f.type.startsWith('image/'));
+            if (nonImage) {
+                showToast("يُسمح برفع الصور فقط داخل المقال!");
+                return;
+            }
+
+            const page = articlesPagesData[activeArticlePageIndex];
+            if (!Array.isArray(page.images)) page.images = [];
+
+            let processed = 0;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    page.images.push(e.target.result);
+                    processed++;
+                    if (processed === files.length) {
+                        localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
+                        renderArticleImagesGallery(page.images);
+                        showToast("تمت إضافة الصورة للمقال! اضغط حفظ الصفحة للمزامنة.");
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeArticleImage(imgIndex) {
+            if (!isAdminLoggedIn) return;
+            const page = articlesPagesData[activeArticlePageIndex];
+            if (!page || !Array.isArray(page.images)) return;
+            page.images.splice(imgIndex, 1);
+            localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
+            renderArticleImagesGallery(page.images);
+            showToast("تم حذف الصورة من المقال.");
         }
 
         function openArticlesPage() {
@@ -1986,11 +2456,28 @@
                 return;
             }
             const textarea = document.getElementById('blankArticleTextarea');
-            blankArticleContent = textarea ? textarea.value : "";
-            localStorage.setItem('codecraft_blank_article_5000', blankArticleContent);
+            const sourcesTextarea = document.getElementById('articleSourcesTextarea');
+
+            let articleText = textarea ? textarea.value : "";
+            if (getWordCount(articleText) > MAX_ARTICLE_WORDS) {
+                articleText = enforceWordLimit(articleText, MAX_ARTICLE_WORDS);
+                if (textarea) textarea.value = articleText;
+                showToast("تم اقتطاع النص الزائد عن 5,000 كلمة تلقائياً.");
+            }
+
+            const sourcesText = sourcesTextarea ? sourcesTextarea.value : "";
+            const page = articlesPagesData[activeArticlePageIndex];
+            page.article = articleText;
+            page.sources = sourcesText;
+
+            localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
+            if (activeArticlePageIndex === 0) {
+                localStorage.setItem('codecraft_blank_article_5000', articleText);
+            }
+
             renderBlankArticlePage();
-            showToast("تم حفظ المقال ومزامنته مع السحابة...");
-            await saveArticleToSupabase("BLANK_ARTICLE_5000", blankArticleContent);
+            showToast("تم حفظ الصفحة والمصادر ومزامنتها مع السحابة...");
+            await saveArticleToSupabase("ARTICLES_5_PAGES", JSON.stringify(articlesPagesData));
         }
 
         const permanentTeamData = [
@@ -2247,6 +2734,7 @@
             const uploadImgBtn = document.getElementById('uploadImgBtn');
             const deleteMemberBtn = document.getElementById('deleteMemberBtn');
             const blankArticleEditor = document.getElementById('blankArticleEditor');
+            const renameArticlePageBtn = document.getElementById('renameArticlePageBtn');
             const footer = document.getElementById('siteFooter');
             const guestReturnLoginBtn = document.getElementById('guestReturnLoginBtn');
 
@@ -2273,6 +2761,7 @@
                 if (uploadImgBtn) uploadImgBtn.classList.add('authorized');
                 if (deleteMemberBtn) deleteMemberBtn.classList.add('authorized');
                 if (blankArticleEditor) blankArticleEditor.classList.add('authorized');
+                if (renameArticlePageBtn) renameArticlePageBtn.classList.add('authorized');
                 if (guestReturnLoginBtn) guestReturnLoginBtn.classList.remove('visible');
             } else {
                 closeGearMenu();
@@ -2288,8 +2777,11 @@
                 if (uploadImgBtn) uploadImgBtn.classList.remove('authorized');
                 if (deleteMemberBtn) deleteMemberBtn.classList.remove('authorized');
                 if (blankArticleEditor) blankArticleEditor.classList.remove('authorized');
+                if (renameArticlePageBtn) renameArticlePageBtn.classList.remove('authorized');
                 if (guestReturnLoginBtn) guestReturnLoginBtn.classList.add('visible');
             }
+            const page = articlesPagesData[activeArticlePageIndex];
+            if (page) renderArticleImagesGallery(page.images || []);
         }
 
         function getStoredAdminPassword() {
@@ -2602,9 +3094,28 @@
                             }
                         } catch (e) {}
                     }
+                    else if (row.title === 'ARTICLES_5_PAGES') {
+                        try {
+                            const parsedPages = JSON.parse(row.content);
+                            if (Array.isArray(parsedPages) && parsedPages.length === 5) {
+                                articlesPagesData = parsedPages.map((p, idx) => ({
+                                    id: idx,
+                                    name: (p && p.name) ? String(p.name) : defaultArticlesPages[idx].name,
+                                    article: (p && typeof p.article === 'string') ? p.article : "",
+                                    sources: (p && typeof p.sources === 'string') ? p.sources : "",
+                                    images: (p && Array.isArray(p.images)) ? p.images : []
+                                }));
+                                localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
+                            }
+                        } catch (e) {}
+                    }
                     else if (row.title === 'BLANK_ARTICLE_5000') {
-                        blankArticleContent = typeof row.content === 'string' ? row.content : "";
-                        localStorage.setItem('codecraft_blank_article_5000', blankArticleContent);
+                        const legacyText = typeof row.content === 'string' ? row.content : "";
+                        localStorage.setItem('codecraft_blank_article_5000', legacyText);
+                        if (!articlesPagesData[0].article && legacyText) {
+                            articlesPagesData[0].article = legacyText;
+                            localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
+                        }
                     }
                     else if (row.title.startsWith('PROFILE_META | ')) {
                         const memberName = row.title.replace('PROFILE_META | ', '').trim();
