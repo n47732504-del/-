@@ -3192,7 +3192,7 @@
             const { data, error } = await window.supabaseClient
                 .from('projects')
                 .insert([{ title: titleText, content: contentText }])
-                .select();
+                .select('id, title');
             
             if (error) {
                 console.error('❌ خطأ في حفظ البيانات بالسحابة:', error.message, error);
@@ -3207,8 +3207,9 @@
             console.log("2. جاري جلب البيانات من السحابة...");
             const { data, error } = await window.supabaseClient
                 .from('projects')
-                .select('*')
-                .order('id', { ascending: true });
+                .select('id, created_at, title, content')
+                .order('id', { ascending: false })
+                .limit(60);
             
             if (error) {
                 console.error('❌ خطأ في جلب البيانات من السحابة:', error.message);
@@ -3216,10 +3217,15 @@
             }
 
             if (data && data.length > 0) {
-                data.forEach(row => {
+                const orderedRows = [...data].reverse();
+                const seenKeys = new Set();
+
+                orderedRows.forEach(row => {
                     if (!row.title) return;
 
                     if (row.title === 'BUTTONS_THEME') {
+                        if (seenKeys.has('BUTTONS_THEME')) return;
+                        seenKeys.add('BUTTONS_THEME');
                         try {
                             const parsedBtnTheme = JSON.parse(row.content);
                             if (parsedBtnTheme && parsedBtnTheme.color) {
@@ -3230,6 +3236,8 @@
                         } catch (e) {}
                     }
                     else if (row.title === 'SITE_THEME') {
+                        if (seenKeys.has('SITE_THEME')) return;
+                        seenKeys.add('SITE_THEME');
                         try {
                             const parsedTheme = JSON.parse(row.content);
                             siteTheme = parsedTheme;
@@ -3238,6 +3246,8 @@
                         } catch (e) {}
                     }
                     else if (row.title === 'WELCOME_SCREEN_DATA') {
+                        if (seenKeys.has('WELCOME_SCREEN_DATA')) return;
+                        seenKeys.add('WELCOME_SCREEN_DATA');
                         try {
                             const parsedWelcome = JSON.parse(row.content);
                             if (parsedWelcome && (parsedWelcome.title || parsedWelcome.body)) {
@@ -3248,6 +3258,8 @@
                         } catch (e) {}
                     }
                     else if (row.title === 'ARTICLES_5_PAGES') {
+                        if (seenKeys.has('ARTICLES_5_PAGES')) return;
+                        seenKeys.add('ARTICLES_5_PAGES');
                         try {
                             const parsedPages = JSON.parse(row.content);
                             if (Array.isArray(parsedPages) && parsedPages.length === 5) {
@@ -3263,6 +3275,8 @@
                         } catch (e) {}
                     }
                     else if (row.title === 'BLANK_ARTICLE_5000') {
+                        if (seenKeys.has('BLANK_ARTICLE_5000')) return;
+                        seenKeys.add('BLANK_ARTICLE_5000');
                         const legacyText = typeof row.content === 'string' ? row.content : "";
                         localStorage.setItem('codecraft_blank_article_5000', legacyText);
                         if (!articlesPagesData[0].article && legacyText) {
@@ -3272,6 +3286,9 @@
                     }
                     else if (row.title.startsWith('PROFILE_META | ')) {
                         const memberName = row.title.replace('PROFILE_META | ', '').trim();
+                        const metaKey = `META:${memberName}`;
+                        if (seenKeys.has(metaKey)) return;
+                        seenKeys.add(metaKey);
                         const member = teamData.find(m => m.name.trim() === memberName);
                         if (member) {
                             try {
@@ -3286,6 +3303,9 @@
                         const parts = row.title.split(' | ');
                         const memberName = parts[0].trim();
                         const articleTitle = parts.slice(1).join(' | ').trim();
+                        const artKey = `ART:${memberName}`;
+                        if (seenKeys.has(artKey)) return;
+                        seenKeys.add(artKey);
                         const member = teamData.find(m => m.name.trim() === memberName);
                         if (member) {
                             member.article.title = articleTitle;
