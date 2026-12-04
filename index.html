@@ -553,11 +553,12 @@
             font-size: 0.9rem;
         }
 
+        /* معرض صور المقال بحجم كبير وواضح وكامل دون قص */
         .article-images-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 14px;
-            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 22px;
         }
         .article-images-gallery:empty {
             display: none;
@@ -565,36 +566,139 @@
 
         .article-image-card {
             position: relative;
-            border-radius: 12px;
+            width: 100%;
+            border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--border-subtle);
             background: var(--card-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .article-image-card:hover {
+            border-color: var(--primary);
         }
         .article-image-card img {
             width: 100%;
-            height: 210px;
-            object-fit: cover;
+            max-width: 100%;
+            height: auto;
+            max-height: 750px;
+            object-fit: contain;
+            border-radius: 10px;
             display: block;
+            cursor: zoom-in;
+            transition: transform 0.25s ease;
         }
+        .article-image-card img:hover {
+            transform: scale(1.01);
+        }
+
+        .expand-article-img-hint {
+            position: absolute;
+            bottom: 18px;
+            right: 18px;
+            background: rgba(9, 9, 11, 0.78);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
         .remove-article-img-btn {
             position: absolute;
-            top: 8px;
-            left: 8px;
+            top: 16px;
+            left: 16px;
             background: var(--danger);
             color: #ffffff;
             border: none;
-            width: 28px;
-            height: 28px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             cursor: pointer;
             display: none;
             align-items: center;
             justify-content: center;
-            font-size: 0.78rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            z-index: 5;
+            transition: transform 0.2s ease;
+        }
+        .remove-article-img-btn:hover {
+            transform: scale(1.1);
         }
         .remove-article-img-btn.authorized {
             display: flex;
+        }
+
+        /* عارض الصور بالحجم الكامل (Lightbox) */
+        .image-lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 25000;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            animation: fadeIn 0.2s ease;
+            cursor: zoom-out;
+        }
+        .image-lightbox-overlay.open {
+            display: flex;
+        }
+        .image-lightbox-content {
+            position: relative;
+            max-width: 95vw;
+            max-height: 92vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: default;
+        }
+        .image-lightbox-content img {
+            max-width: 95vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 14px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .image-lightbox-close-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s ease;
+            z-index: 25001;
+        }
+        .image-lightbox-close-btn:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            transform: scale(1.08);
         }
 
         .sources-reader-box {
@@ -1364,6 +1468,8 @@
             .blank-articles-canvas { padding: 14px; min-height: 200px; }
             .blank-article-textarea { min-height: 280px; }
             .article-section-block { padding: 14px; }
+            .article-image-card { padding: 6px; }
+            .article-image-card img { max-height: 520px; }
             .onboarding-card { padding: 24px 18px; border-radius: 20px; }
             .onboarding-title { font-size: 1.32rem; }
         }
@@ -1441,6 +1547,16 @@
                     <span>وضع الزائر (مشاهدة المحتوى فقط بدون تعديل)</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- نافذة عرض الصورة بالحجم الكامل عند الضغط عليها (Lightbox) -->
+    <div id="imageLightboxModal" class="image-lightbox-overlay" onclick="if(event.target === this) closeImageLightbox()">
+        <button type="button" class="image-lightbox-close-btn" onclick="closeImageLightbox()" title="إغلاق الصورة">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="image-lightbox-content">
+            <img id="lightboxFullImg" src="" alt="معاينة الصورة بالحجم الكامل">
         </div>
     </div>
 
@@ -1625,7 +1741,7 @@
             </div>
 
             <div class="articles-split-sections">
-                <!-- القسم الأول: المقال (يدعم حتى 5000 كلمة + صور فقط) -->
+                <!-- القسم الأول: المقال (يدعم حتى 5000 كلمة + صور كبيرة واضحة قابلة للتكبير) -->
                 <div class="article-section-block">
                     <div class="article-section-header">
                         <div class="article-section-title">
@@ -2221,7 +2337,34 @@
         }
 
         /* =====================================================================
-           إدارة الـ 5 صفحات في صفحة المقالات (اسم قابل للتعديل + مقال 5000 كلمة وصور فقط + مصادر)
+           عارض الصور بالحجم الكامل عند الضغط عليها (Lightbox)
+           ===================================================================== */
+        function openImageLightbox(imgSrc) {
+            const modal = document.getElementById('imageLightboxModal');
+            const fullImg = document.getElementById('lightboxFullImg');
+            if (!modal || !fullImg) return;
+            fullImg.src = imgSrc;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageLightbox() {
+            const modal = document.getElementById('imageLightboxModal');
+            const fullImg = document.getElementById('lightboxFullImg');
+            if (!modal) return;
+            modal.classList.remove('open');
+            if (fullImg) fullImg.src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeImageLightbox();
+            }
+        });
+
+        /* =====================================================================
+           إدارة الـ 5 صفحات في صفحة المقالات (اسم قابل للتعديل + مقال 5000 كلمة وصور كبيرة واضحة + مصادر)
            ===================================================================== */
         const MAX_ARTICLE_WORDS = 5000;
 
@@ -2315,15 +2458,25 @@
                 const img = document.createElement('img');
                 img.src = imgSrc;
                 img.alt = 'صورة المقال';
+                img.title = 'اضغط لعرض الصورة بالحجم الكامل';
+                img.onclick = () => openImageLightbox(imgSrc);
+
+                const zoomHint = document.createElement('span');
+                zoomHint.className = 'expand-article-img-hint';
+                zoomHint.innerHTML = '<i class="fa-solid fa-up-right-and-down-left-from-center"></i><span>اضغط للتكبير</span>';
 
                 const delBtn = document.createElement('button');
                 delBtn.type = 'button';
                 delBtn.className = 'remove-article-img-btn' + (isAdminLoggedIn ? ' authorized' : '');
                 delBtn.title = 'حذف الصورة';
                 delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-                delBtn.onclick = () => removeArticleImage(imgIdx);
+                delBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    removeArticleImage(imgIdx);
+                };
 
                 card.appendChild(img);
+                card.appendChild(zoomHint);
                 card.appendChild(delBtn);
                 gallery.appendChild(card);
             });
