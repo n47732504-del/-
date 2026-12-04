@@ -433,7 +433,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* تنسيقات نظام الـ 5 صفحات في صفحة المقالات */
         .articles-pages-tabs-bar {
             display: flex;
             align-items: center;
@@ -531,14 +530,6 @@
             gap: 8px;
         }
 
-        .blank-articles-canvas {
-            min-height: 220px;
-            background: var(--surface-2);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 20px;
-        }
-
         .blank-article-reader {
             color: var(--text-main);
             font-size: 1rem;
@@ -553,7 +544,6 @@
             font-size: 0.9rem;
         }
 
-        /* معرض صور المقال بحجم كبير وواضح وكامل دون قص */
         .article-images-gallery {
             display: flex;
             flex-direction: column;
@@ -641,7 +631,6 @@
             display: flex;
         }
 
-        /* عارض الصور بالحجم الكامل (Lightbox) */
         .image-lightbox-overlay {
             display: none;
             position: fixed;
@@ -1088,7 +1077,6 @@
         .modal-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
         .modal-btn { flex: 1; min-width: 90px; padding: 9px; border-radius: 9px; border: none; font-weight: 700; cursor: pointer; font-size: 0.86rem; transition: 0.2s; }
         .modal-btn-confirm { background: var(--btn-color); color: var(--btn-text); }
-        .modal-btn-danger { background: var(--danger); color: #fff; }
         .modal-btn-cancel { background: var(--surface-2); color: var(--text-main); border: 1px solid var(--border-subtle); }
 
         .btn-palette-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 14px; }
@@ -1465,7 +1453,6 @@
             .team-card h3 { font-size: 0.84rem; }
             .floor-glow { width: 220px; height: 220px; bottom: 2px; }
             .profile-view, .articles-page-view { padding: 14px 10px; border-radius: 14px; }
-            .blank-articles-canvas { padding: 14px; min-height: 200px; }
             .blank-article-textarea { min-height: 280px; }
             .article-section-block { padding: 14px; }
             .article-image-card { padding: 6px; }
@@ -1550,7 +1537,6 @@
         </div>
     </div>
 
-    <!-- نافذة عرض الصورة بالحجم الكامل عند الضغط عليها (Lightbox) -->
     <div id="imageLightboxModal" class="image-lightbox-overlay" onclick="if(event.target === this) closeImageLightbox()">
         <button type="button" class="image-lightbox-close-btn" onclick="closeImageLightbox()" title="إغلاق الصورة">
             <i class="fa-solid fa-xmark"></i>
@@ -1741,7 +1727,6 @@
             </div>
 
             <div class="articles-split-sections">
-                <!-- القسم الأول: المقال (يدعم حتى 5000 كلمة + صور كبيرة واضحة قابلة للتكبير) -->
                 <div class="article-section-block">
                     <div class="article-section-header">
                         <div class="article-section-title">
@@ -1754,7 +1739,6 @@
                     <div class="article-images-gallery" id="articleImagesGallery"></div>
                 </div>
 
-                <!-- القسم الثاني: المصادر -->
                 <div class="article-section-block">
                     <div class="article-section-header">
                         <div class="article-section-title">
@@ -1767,7 +1751,6 @@
                 </div>
             </div>
 
-            <!-- محرر الأدمن للصفحة النشطة -->
             <div class="blank-article-editor" id="blankArticleEditor">
                 <div class="form-group" style="margin-bottom: 14px;">
                     <label>محتوى المقال (الحد الأقصى 5,000 كلمة — يقبل الصور فقط بدون فيديو أو ملفات أخرى)</label>
@@ -1996,7 +1979,34 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
+        const SUPABASE_URL = 'https://qogvaombrlhrvpripswv.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvZ3Zhb21icmxocnZwcmlwc3d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5NTY2MDYsImV4cCI6MjExMDUzMjYwNn0.GaEFLqEUulrrMORUQj-jki7voqFXT7JdinY4JRoWBC8';
+        const STORAGE_BUCKET = 'codecraft-media';
+        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function uploadImageToStorage(file, folder = 'general') {
+            const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
+            const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext || 'png'}`;
+
+            const { error: uploadError } = await window.supabaseClient
+                .storage
+                .from(STORAGE_BUCKET)
+                .upload(filePath, file, { cacheControl: '3600', upsert: false });
+
+            if (uploadError) {
+                throw uploadError;
+            }
+
+            const { data } = window.supabaseClient
+                .storage
+                .from(STORAGE_BUCKET)
+                .getPublicUrl(filePath);
+
+            return data.publicUrl;
+        }
+
         function showToast(message) {
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').innerText = message;
@@ -2263,7 +2273,7 @@
             }
         }
 
-        function handleFullSiteBgUpload(event) {
+        async function handleFullSiteBgUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
@@ -2272,21 +2282,20 @@
                 return;
             }
 
-            const reader = new FileReader();
-            reader.onload = async function(e) {
-                const dataUrl = e.target.result;
-                siteTheme.bgImage = dataUrl;
+            showToast("جاري رفع صورة الخلفية إلى السحابة...");
+            try {
+                const publicUrl = await uploadImageToStorage(file, 'backgrounds');
+                siteTheme.bgImage = publicUrl;
                 localStorage.setItem('codecraft_theme', JSON.stringify(siteTheme));
                 applySiteTheme();
                 showToast("تم تغيير خلفية الموقع بالكامل بنجاح!");
                 if (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn && typeof saveArticleToSupabase === 'function') {
                     await saveArticleToSupabase("SITE_THEME", JSON.stringify(siteTheme));
                 }
-            };
-            reader.onerror = function() {
-                showToast("حدث خطأ أثناء قراءة الصورة من الجهاز.");
-            };
-            reader.readAsDataURL(file);
+            } catch (err) {
+                console.error('❌ خطأ رفع الخلفية:', err.message);
+                showToast("تعذر رفع الخلفية للـ Storage — تأكد من إنشاء Bucket باسم codecraft-media.");
+            }
         }
 
         let siteTheme = JSON.parse(localStorage.getItem('codecraft_theme')) || { primary: '', bgImage: '' };
@@ -2336,9 +2345,6 @@
             applySiteTheme();
         }
 
-        /* =====================================================================
-           عارض الصور بالحجم الكامل عند الضغط عليها (Lightbox)
-           ===================================================================== */
         function openImageLightbox(imgSrc) {
             const modal = document.getElementById('imageLightboxModal');
             const fullImg = document.getElementById('lightboxFullImg');
@@ -2363,9 +2369,6 @@
             }
         });
 
-        /* =====================================================================
-           إدارة الـ 5 صفحات في صفحة المقالات (اسم قابل للتعديل + مقال 5000 كلمة وصور كبيرة واضحة + مصادر)
-           ===================================================================== */
         const MAX_ARTICLE_WORDS = 5000;
 
         const defaultArticlesPages = [
@@ -2551,7 +2554,7 @@
             }
         }
 
-        function handleArticleImageUpload(event) {
+        async function handleArticleImageUpload(event) {
             if (!isAdminLoggedIn) return;
             const files = Array.from((event.target && event.target.files) || []);
             if (!files.length) return;
@@ -2565,23 +2568,22 @@
             const page = articlesPagesData[activeArticlePageIndex];
             if (!Array.isArray(page.images)) page.images = [];
 
-            let processed = 0;
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    page.images.push(e.target.result);
-                    processed++;
-                    if (processed === files.length) {
-                        localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
-                        renderArticleImagesGallery(page.images);
-                        showToast("تمت إضافة الصورة للمقال! اضغط حفظ الصفحة للمزامنة.");
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
+            showToast("جاري رفع الصور إلى التخزين السحابي...");
+            try {
+                for (const file of files) {
+                    const publicUrl = await uploadImageToStorage(file, 'articles');
+                    page.images.push(publicUrl);
+                }
+                localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
+                renderArticleImagesGallery(page.images);
+                await saveBlankArticle();
+            } catch (err) {
+                console.error('❌ خطأ رفع صور المقال:', err.message);
+                showToast("فشل رفع الصورة — تأكد من إنشاء Bucket باسم codecraft-media.");
+            }
         }
 
-        function removeArticleImage(imgIndex) {
+        async function removeArticleImage(imgIndex) {
             if (!isAdminLoggedIn) return;
             const page = articlesPagesData[activeArticlePageIndex];
             if (!page || !Array.isArray(page.images)) return;
@@ -2589,6 +2591,7 @@
             localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
             renderArticleImagesGallery(page.images);
             showToast("تم حذف الصورة من المقال.");
+            await saveArticleToSupabase("ARTICLES_5_PAGES", JSON.stringify(articlesPagesData));
         }
 
         function openArticlesPage() {
@@ -2994,7 +2997,7 @@
         }
         function closeThemeModal() { document.getElementById('themeModal').style.display = 'none'; }
 
-        function saveThemeSettings() {
+        async function saveThemeSettings() {
             if (!isAdminLoggedIn) return;
             const primary = document.getElementById('primaryColorPicker').value;
             const fileInput = document.getElementById('bgImageFileInput');
@@ -3002,22 +3005,25 @@
             siteTheme.primary = primary;
 
             if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = async function(e) {
-                    siteTheme.bgImage = e.target.result;
+                showToast("جاري رفع صورة الخلفية للسحابة...");
+                try {
+                    const publicUrl = await uploadImageToStorage(fileInput.files[0], 'backgrounds');
+                    siteTheme.bgImage = publicUrl;
                     localStorage.setItem('codecraft_theme', JSON.stringify(siteTheme));
                     applySiteTheme();
                     closeThemeModal();
-                    showToast("جاري مزامنة الثيم والخلفية مع السحابة...");
+                    showToast("تمت مزامنة الثيم والخلفية مع السحابة!");
                     await saveArticleToSupabase("SITE_THEME", JSON.stringify(siteTheme));
-                };
-                reader.readAsDataURL(fileInput.files[0]);
+                } catch (err) {
+                    console.error('❌ خطأ رفع الخلفية:', err.message);
+                    showToast("تعذر رفع الخلفية للـ Storage.");
+                }
             } else {
                 localStorage.setItem('codecraft_theme', JSON.stringify(siteTheme));
                 applySiteTheme();
                 closeThemeModal();
                 showToast("جاري مزامنة لون الثيم مع السحابة...");
-                saveArticleToSupabase("SITE_THEME", JSON.stringify(siteTheme));
+                await saveArticleToSupabase("SITE_THEME", JSON.stringify(siteTheme));
             }
         }
 
@@ -3106,23 +3112,26 @@
             }
         }
 
-        function handleImageUpload(e) {
+        async function handleImageUpload(e) {
             if (!isAdminLoggedIn) { showToast("هذه الميزة متاحة للأدمن فقط!"); return; }
             const file = e.target.files[0];
             if (!file || !currentMemberId) return;
-            const reader = new FileReader();
-            reader.onload = async function(evt) {
-                const member = teamData.find(m => m.id === currentMemberId);
-                if (member) {
-                    member.img = evt.target.result;
-                    localStorage.setItem('codecraft_team_data', JSON.stringify(teamData));
-                    document.getElementById('pImg').src = member.img;
-                    renderTeamCarousel();
-                    showToast("جاري رفع الصورة ومزامنتها مع السحابة...");
-                    await syncProfileMetaToSupabase(member);
-                }
-            };
-            reader.readAsDataURL(file);
+            const member = teamData.find(m => m.id === currentMemberId);
+            if (!member) return;
+
+            showToast("جاري رفع صورة العضو إلى السحابة...");
+            try {
+                const publicUrl = await uploadImageToStorage(file, 'avatars');
+                member.img = publicUrl;
+                localStorage.setItem('codecraft_team_data', JSON.stringify(teamData));
+                document.getElementById('pImg').src = member.img;
+                renderTeamCarousel();
+                showToast("تم رفع الصورة ومزامنتها مع السحابة!");
+                await syncProfileMetaToSupabase(member);
+            } catch (err) {
+                console.error('❌ خطأ رفع صورة البروفايل:', err.message);
+                showToast("تعذر رفع الصورة للـ Storage.");
+            }
         }
 
         function openTopicPage() {
@@ -3158,27 +3167,6 @@
             await syncProfileMetaToSupabase(member);
         }
 
-        window.onload = function() {
-            initDayNightMode();
-            renderWelcomeScreenData();
-            updateStepperUI(1);
-            updateAdminUI();
-            renderTeamCarousel();
-            renderBlankArticlePage();
-            updateSupportUI();
-            renderCustomButtons();
-            startAutoSpin();
-            loadArticlesFromSupabase();
-        };
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = 'https://qogvaombrlhrvpripswv.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvZ3Zhb21icmxocnZwcmlwc3d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5NTY2MDYsImV4cCI6MjExMDUzMjYwNn0.GaEFLqEUulrrMORUQj-jki7voqFXT7JdinY4JRoWBC8';
-        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        console.log("1. تم الاتصال بـ Supabase بنجاح!");
-
         async function syncProfileMetaToSupabase(member) {
             const metaPayload = JSON.stringify({
                 img: member.img,
@@ -3209,7 +3197,7 @@
                 .from('projects')
                 .select('id, created_at, title, content')
                 .order('id', { ascending: false })
-                .limit(60);
+                .limit(25);
             
             if (error) {
                 console.error('❌ خطأ في جلب البيانات من السحابة:', error.message);
@@ -3323,6 +3311,19 @@
                 console.log("3. تمت مزامنة جميع البيانات من السحابة بنجاح!");
             }
         }
+
+        window.onload = function() {
+            initDayNightMode();
+            renderWelcomeScreenData();
+            updateStepperUI(1);
+            updateAdminUI();
+            renderTeamCarousel();
+            renderBlankArticlePage();
+            updateSupportUI();
+            renderCustomButtons();
+            startAutoSpin();
+            loadArticlesFromSupabase();
+        };
     </script>
 </body>
 </html>
