@@ -1479,11 +1479,6 @@
 
     <div id="onboardingFlowOverlay" class="onboarding-overlay">
         <div class="onboarding-card">
-            <div class="onboarding-stepper">
-                <div class="step-pill active" id="stepPill1"></div>
-                <div class="step-pill" id="stepPill2"></div>
-            </div>
-
             <div id="welcomeStepScreen">
                 <div class="ministry-badge">
                     <i class="fa-solid fa-graduation-cap"></i>
@@ -1497,55 +1492,46 @@
                         <i class="fa-solid fa-sparkles"></i>
                         <span id="welcomeCustomTitleText">مشروع الصف الثاني بكالوريا - وزارة التربية والتعليم</span>
                     </div>
-                    <div class="welcome-message-text" id="welcomeCustomBodyText">أهلاً وسهلاً بكم في عرض مشروع الصف الثاني بكالوريا تحت إشراف وتوجهات وزارة التربية والتعليم. نتمنى لكم تجربة تصفح ممتعة ومفيدة، ويمكنكم الانتقال للشاشة التالية لتسجيل الدخول أو المتابعة في وضع الزائر.</div>
+                    <div class="welcome-message-text" id="welcomeCustomBodyText">أهلاً وسهلاً بكم في عرض مشروع الصف الثاني بكالوريا تحت إشراف وتوجهات وزارة التربية والتعليم. نتمنى لكم تجربة تصفح ممتعة ومفيدة، ويمكنكم الدخول مباشرة لاستعراض المنصة.</div>
                 </div>
 
                 <div class="onboarding-actions-row">
-                    <button type="button" class="btn-primary-modern" onclick="goToLoginStep()">
-                        <span>التالي</span>
+                    <button type="button" class="btn-primary-modern" onclick="enterMainWorkspace()">
+                        <span>دخول المنصة</span>
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <div id="loginStepScreen" style="display: none;">
-                <div class="ministry-badge">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>بوابة الدخول - مشروع الصف الثاني بكالوريا</span>
-                </div>
-                <h2 class="onboarding-title">تسجيل الدخول</h2>
-                <p class="onboarding-subtitle">أدخل الـ ID وكلمة المرور للدخول بصلاحيات الإدارة، أو اختر وضع الزائر لاستعراض المحتوى فقط.</p>
 
-                <div class="onboarding-input-group">
-                    <label class="onboarding-label" for="loginIdInput">المعرف (ID)</label>
-                    <input type="text" id="loginIdInput" class="onboarding-input" placeholder="أدخل الـ ID" autocomplete="username" onkeyup="if(event.key === 'Enter') submitOnboardingLogin()">
-                </div>
+    <div id="adminLoginModal" class="modal-overlay" onclick="if(event.target === this) closeAdminLoginModal()">
+        <div class="modal-box" style="max-width: 440px;">
+            <div class="modal-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>تسجيل الدخول</h3>
+            <p>أدخل الـ ID وكلمة المرور للدخول بصلاحيات الإدارة وتعديل محتوى الموقع.</p>
 
-                <div class="onboarding-input-group">
-                    <label class="onboarding-label" for="loginPasswordInput">كلمة المرور (Password)</label>
-                    <input type="password" id="loginPasswordInput" class="onboarding-input" placeholder="أدخل كلمة المرور" autocomplete="current-password" onkeyup="if(event.key === 'Enter') submitOnboardingLogin()">
-                </div>
+            <div class="onboarding-input-group">
+                <label class="onboarding-label" for="loginIdInput">المعرف (ID)</label>
+                <input type="text" id="loginIdInput" class="onboarding-input" placeholder="أدخل الـ ID" autocomplete="username" onkeyup="if(event.key === 'Enter') submitOnboardingLogin()">
+            </div>
 
-                <div id="authStatusBanner" class="auth-status-banner">
-                    <span class="check-circle-badge" id="authStatusIconWrap"><i class="fa-solid fa-check"></i></span>
-                    <span id="authStatusMessage"></span>
-                </div>
+            <div class="onboarding-input-group">
+                <label class="onboarding-label" for="loginPasswordInput">كلمة المرور (Password)</label>
+                <input type="password" id="loginPasswordInput" class="onboarding-input" placeholder="أدخل كلمة المرور" autocomplete="current-password" onkeyup="if(event.key === 'Enter') submitOnboardingLogin()">
+            </div>
 
-                <div class="onboarding-actions-row">
-                    <button type="button" class="btn-secondary-modern" onclick="goToWelcomeStep()">
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>السابق</span>
-                    </button>
-                    <button type="button" class="btn-primary-modern" onclick="submitOnboardingLogin()">
-                        <i class="fa-solid fa-right-to-bracket"></i>
-                        <span>تسجيل الدخول</span>
-                    </button>
-                </div>
+            <div id="authStatusBanner" class="auth-status-banner">
+                <span class="check-circle-badge" id="authStatusIconWrap"><i class="fa-solid fa-check"></i></span>
+                <span id="authStatusMessage"></span>
+            </div>
 
-                <button type="button" class="btn-guest-modern" onclick="enterGuestMode()">
-                    <i class="fa-solid fa-eye"></i>
-                    <span>وضع الزائر (مشاهدة المحتوى فقط بدون تعديل)</span>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-btn-confirm" onclick="submitOnboardingLogin()">
+                    <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
                 </button>
+                <button type="button" class="modal-btn modal-btn-cancel" onclick="closeAdminLoginModal()">إلغاء</button>
             </div>
         </div>
     </div>
@@ -1614,8 +1600,8 @@
                         <span class="item-left"><i class="fa-solid fa-rotate-right menu-ico"></i><span>إعادة ضبط الموقع</span></span>
                     </button>
 
-                    <button type="button" class="gear-menu-item" onclick="closeGearMenu(); reopenOnboardingFlow(1);">
-                        <span class="item-left"><i class="fa-solid fa-wand-magic-sparkles menu-ico"></i><span>شاشة الترحيب والدخول</span></span>
+                    <button type="button" class="gear-menu-item" onclick="closeGearMenu(); reopenWelcomeScreen();">
+                        <span class="item-left"><i class="fa-solid fa-wand-magic-sparkles menu-ico"></i><span>عرض الشاشة الترحيبية</span></span>
                     </button>
 
                     <div class="gear-divider"></div>
@@ -1863,9 +1849,9 @@
                 <i class="fa-brands fa-whatsapp"></i>
                 <span>الدعم الفني</span>
             </button>
-            <button type="button" class="guest-login-return-btn" id="guestReturnLoginBtn" onclick="reopenOnboardingFlow(2)">
+            <button type="button" class="guest-login-return-btn" id="guestReturnLoginBtn" onclick="openAdminLoginModal()">
                 <i class="fa-solid fa-right-to-bracket"></i>
-                <span>العوده لصفحه تسجيل الدخول</span>
+                <span>تسجيل الدخول</span>
             </button>
         </div>
     </footer>
@@ -2021,7 +2007,7 @@
 
         const defaultWelcomeData = {
             title: "مشروع الصف الثاني بكالوريا - وزارة التربية والتعليم",
-            body: "أهلاً وسهلاً بكم في عرض مشروع الصف الثاني بكالوريا تحت إشراف وتوجهات وزارة التربية والتعليم. نتمنى لكم تجربة تصفح ممتعة ومفيدة، ويمكنكم الانتقال للشاشة التالية لتسجيل الدخول أو المتابعة في وضع الزائر."
+            body: "أهلاً وسهلاً بكم في عرض مشروع الصف الثاني بكالوريا تحت إشراف وتوجهات وزارة التربية والتعليم. نتمنى لكم تجربة تصفح ممتعة ومفيدة، ويمكنكم الدخول مباشرة لاستعراض المنصة."
         };
 
         let welcomeScreenData = JSON.parse(localStorage.getItem('codecraft_welcome_data')) || defaultWelcomeData;
@@ -2076,51 +2062,39 @@
             }
         }
 
-        function updateStepperUI(stepNumber) {
-            const p1 = document.getElementById('stepPill1');
-            const p2 = document.getElementById('stepPill2');
-            if (stepNumber === 1) {
-                p1.className = 'step-pill active';
-                p2.className = 'step-pill';
-            } else {
-                p1.className = 'step-pill done';
-                p2.className = 'step-pill active';
-            }
-        }
-
-        function goToLoginStep() {
-            document.getElementById('welcomeStepScreen').style.display = 'none';
-            document.getElementById('loginStepScreen').style.display = 'block';
-            updateStepperUI(2);
-            const banner = document.getElementById('authStatusBanner');
-            if (banner) {
-                banner.className = 'auth-status-banner';
-                banner.style.display = 'none';
-            }
-        }
-
-        function goToWelcomeStep() {
-            document.getElementById('loginStepScreen').style.display = 'none';
-            document.getElementById('welcomeStepScreen').style.display = 'block';
-            updateStepperUI(1);
-            renderWelcomeScreenData();
-        }
-
-        function reopenOnboardingFlow(startStep = 1) {
+        function reopenWelcomeScreen() {
             const overlay = document.getElementById('onboardingFlowOverlay');
             if (!overlay) return;
+            renderWelcomeScreenData();
             overlay.classList.remove('hidden');
-            if (startStep === 2) {
-                goToLoginStep();
-            } else {
-                goToWelcomeStep();
-            }
         }
 
         function enterMainWorkspace() {
             const overlay = document.getElementById('onboardingFlowOverlay');
             if (overlay) overlay.classList.add('hidden');
             goHome();
+        }
+
+        function openAdminLoginModal() {
+            const modal = document.getElementById('adminLoginModal');
+            if (!modal) return;
+            document.getElementById('loginIdInput').value = '';
+            document.getElementById('loginPasswordInput').value = '';
+            const banner = document.getElementById('authStatusBanner');
+            if (banner) {
+                banner.className = 'auth-status-banner';
+                banner.style.display = 'none';
+            }
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                const idInput = document.getElementById('loginIdInput');
+                if (idInput) idInput.focus();
+            }, 60);
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('adminLoginModal');
+            if (modal) modal.style.display = 'none';
         }
 
         function submitOnboardingLogin() {
@@ -2141,12 +2115,12 @@
                 banner.className = 'auth-status-banner success';
                 banner.style.display = 'flex';
                 iconWrap.innerHTML = '<i class="fa-solid fa-check"></i>';
-                msgEl.innerText = 'تم التحقق بنجاح — جاري الدخول إلى الشاشة الرئيسية...';
+                msgEl.innerText = 'تم التحقق بنجاح — جاري تفعيل صلاحيات التعديل...';
 
                 setTimeout(() => {
-                    enterMainWorkspace();
-                    showToast("تم تسجيل الدخول بنجاح!");
-                }, 650);
+                    closeAdminLoginModal();
+                    showToast("تم تسجيل الدخول بنجاح! يمكنك الآن التعديل في الموقع.");
+                }, 600);
             } else {
                 banner.className = 'auth-status-banner error';
                 banner.style.display = 'flex';
@@ -3161,7 +3135,6 @@
         window.onload = function() {
             initDayNightMode();
             renderWelcomeScreenData();
-            updateStepperUI(1);
             updateAdminUI();
             renderTeamCarousel();
             renderBlankArticlePage();
@@ -3189,97 +3162,35 @@
         }
 
         async function saveArticleToSupabase(titleText, contentText) {
-            const client = window.supabaseClient;
-            if (!client) {
-                console.error('Supabase client غير جاهز.');
-                showToast('الاتصال بالسحابة غير جاهز حالياً.');
-                return false;
-            }
-
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 20000);
-            try {
-                // حدّث أحدث سجل يحمل العنوان نفسه بدلاً من إنشاء نسخ مكررة كل مرة.
-                const existingResult = await client
-                    .from('projects')
-                    .select('id')
-                    .eq('title', titleText)
-                    .order('id', { ascending: false })
-                    .limit(1)
-                    .abortSignal(controller.signal);
-
-                if (existingResult.error) throw existingResult.error;
-
-                let result;
-                const existingRow = existingResult.data && existingResult.data[0];
-                if (existingRow) {
-                    result = await client.from('projects')
-                        .update({ content: contentText })
-                        .eq('id', existingRow.id)
-                        .abortSignal(controller.signal);
-                } else {
-                    result = await client.from('projects')
-                        .insert([{ title: titleText, content: contentText }])
-                        .abortSignal(controller.signal);
-                }
-
-                if (result.error) throw result.error;
-                console.log('تم حفظ البيانات ومزامنتها:', titleText);
-                showToast('تمت المزامنة مع السحابة بنجاح!');
-                return true;
-            } catch (error) {
-                console.error('خطأ في حفظ البيانات بالسحابة:', error);
-                showToast(error && error.name === 'AbortError'
-                    ? 'انتهت مهلة الاتصال بالسحابة. بياناتك المحلية محفوظة.'
-                    : 'تعذر الحفظ في السحابة. بياناتك المحلية ما زالت محفوظة.');
-                return false;
-            } finally {
-                clearTimeout(timeoutId);
+            const { data, error } = await window.supabaseClient
+                .from('projects')
+                .insert([{ title: titleText, content: contentText }])
+                .select();
+            
+            if (error) {
+                console.error('❌ خطأ في حفظ البيانات بالسحابة:', error.message, error);
+                showToast("حدث خطأ أثناء الرفع للسحابة!");
+            } else {
+                console.log('✅ تم الحفظ والمزامنة مع السحابة!', titleText);
+                showToast("تمت المزامنة مع السحابة بنجاح للجميع! 🚀");
             }
         }
 
         async function loadArticlesFromSupabase() {
-            console.log('جاري جلب البيانات من السحابة على دفعات...');
-            const client = window.supabaseClient;
-            if (!client) {
-                console.error('Supabase client غير جاهز.');
-                renderBlankArticlePage();
-                return false;
+            console.log("2. جاري جلب البيانات من السحابة...");
+            const { data, error } = await window.supabaseClient
+                .from('projects')
+                .select('*')
+                .order('id', { ascending: true });
+            
+            if (error) {
+                console.error('❌ خطأ في جلب البيانات من السحابة:', error.message);
+                return;
             }
 
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 25000);
-            let allRows = [];
-            try {
-                const pageSize = 500;
-                let from = 0;
-                while (true) {
-                    const { data, error } = await client
-                        .from('projects')
-                        .select('*')
-                        .order('id', { ascending: true })
-                        .range(from, from + pageSize - 1)
-                        .abortSignal(controller.signal);
-
-                    if (error) throw error;
-                    const rows = Array.isArray(data) ? data : [];
-                    if (rows.length === 0) break;
-                    allRows.push(...rows);
-                    if (rows.length < pageSize) break;
-                    from += pageSize;
-                }
-
-                // [] نتيجة صحيحة عند خلو الجدول؛ لا نمسح بيانات المتصفح المحلية.
-                if (allRows.length === 0) {
-                    console.log('السحابة متصلة لكن جدول projects فارغ؛ سيتم الاحتفاظ بالبيانات المحلية.');
-                    renderTeamCarousel();
-                    renderBlankArticlePage();
-                    if (currentMemberId) showProfile(currentMemberId);
-                    return true;
-                }
-
-                allRows.forEach(row => {
-                    if (!row || !row.title) return;
+            if (data && data.length > 0) {
+                data.forEach(row => {
+                    if (!row.title) return;
 
                     if (row.title === 'BUTTONS_THEME') {
                         try {
@@ -3289,7 +3200,7 @@
                                 localStorage.setItem('codecraft_buttons_theme', JSON.stringify(buttonTheme));
                                 applyButtonsTheme();
                             }
-                        } catch (e) { console.warn('تعذر قراءة BUTTONS_THEME:', e); }
+                        } catch (e) {}
                     }
                     else if (row.title === 'SITE_THEME') {
                         try {
@@ -3297,7 +3208,7 @@
                             siteTheme = parsedTheme;
                             localStorage.setItem('codecraft_theme', JSON.stringify(siteTheme));
                             applySiteTheme();
-                        } catch (e) { console.warn('تعذر قراءة SITE_THEME:', e); }
+                        } catch (e) {}
                     }
                     else if (row.title === 'WELCOME_SCREEN_DATA') {
                         try {
@@ -3307,7 +3218,7 @@
                                 localStorage.setItem('codecraft_welcome_data', JSON.stringify(welcomeScreenData));
                                 renderWelcomeScreenData();
                             }
-                        } catch (e) { console.warn('تعذر قراءة WELCOME_SCREEN_DATA:', e); }
+                        } catch (e) {}
                     }
                     else if (row.title === 'ARTICLES_5_PAGES') {
                         try {
@@ -3316,16 +3227,16 @@
                                 articlesPagesData = parsedPages.map((p, idx) => ({
                                     id: idx,
                                     name: (p && p.name) ? String(p.name) : defaultArticlesPages[idx].name,
-                                    article: (p && typeof p.article === 'string') ? p.article : '',
-                                    sources: (p && typeof p.sources === 'string') ? p.sources : '',
+                                    article: (p && typeof p.article === 'string') ? p.article : "",
+                                    sources: (p && typeof p.sources === 'string') ? p.sources : "",
                                     images: (p && Array.isArray(p.images)) ? p.images : []
                                 }));
                                 localStorage.setItem('codecraft_articles_5_pages', JSON.stringify(articlesPagesData));
                             }
-                        } catch (e) { console.warn('تعذر قراءة ARTICLES_5_PAGES:', e); }
+                        } catch (e) {}
                     }
                     else if (row.title === 'BLANK_ARTICLE_5000') {
-                        const legacyText = typeof row.content === 'string' ? row.content : '';
+                        const legacyText = typeof row.content === 'string' ? row.content : "";
                         localStorage.setItem('codecraft_blank_article_5000', legacyText);
                         if (!articlesPagesData[0].article && legacyText) {
                             articlesPagesData[0].article = legacyText;
@@ -3341,7 +3252,7 @@
                                 if (meta.img) member.img = meta.img;
                                 if (meta.themeColor) member.themeColor = meta.themeColor;
                                 if (meta.role) member.role = meta.role;
-                            } catch (e) { console.warn('تعذر قراءة بيانات العضو:', e); }
+                            } catch (e) {}
                         }
                     }
                     else if (row.title.includes(' | ')) {
@@ -3359,21 +3270,10 @@
                 localStorage.setItem('codecraft_team_data', JSON.stringify(teamData));
                 renderTeamCarousel();
                 renderBlankArticlePage();
-                if (currentMemberId) showProfile(currentMemberId);
-                console.log('تمت مزامنة بيانات السحابة بنجاح. عدد السجلات:', allRows.length);
-                return true;
-            } catch (error) {
-                console.error('خطأ في جلب البيانات من السحابة:', error);
-                showToast(error && error.name === 'AbortError'
-                    ? 'تأخر رد السحابة؛ تم الاحتفاظ بالبيانات المحلية.'
-                    : 'تعذر جلب بيانات السحابة. البيانات المحلية لم تُحذف.');
-                // لا نترك الواجهة في حالة انتظار حتى لو فشل الاتصال.
-                renderTeamCarousel();
-                renderBlankArticlePage();
-                if (currentMemberId) showProfile(currentMemberId);
-                return false;
-            } finally {
-                clearTimeout(timeoutId);
+                if (currentMemberId) {
+                    showProfile(currentMemberId);
+                }
+                console.log("3. تمت مزامنة جميع البيانات من السحابة بنجاح!");
             }
         }
     </script>
